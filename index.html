@@ -1159,6 +1159,7 @@ html.fx .rv.in{opacity:1;transform:none}
     home.hidden = !!pv;
     views.forEach(v => { document.getElementById('v-' + v).hidden = v !== pv; });
     stopMedia(pv ? document.getElementById('v-' + pv) : home);
+    if (pv && window.mediaAuto && !document.documentElement.classList.contains('gm')) window.mediaAuto(document.getElementById('v-' + pv));
     if (pv) { jump(0); { const t = document.querySelector('#v-' + pv + ' h1'); document.title = (t.getAttribute('aria-label') || t.textContent) + ' · 김도근'; } }
     else {
       document.title = '김도근 게임 기획 포트폴리오';
@@ -1184,8 +1185,16 @@ html.fx .rv.in{opacity:1;transform:none}
 </script>
 <script>
 (function(){var h=location.hostname;var inClaude=/claude|anthropic/.test(h)||location.protocol==='file:';
-function bind(el){if(inClaude)return;var a=el.querySelector('a');if(!a)return;a.addEventListener('click',function(e){e.preventDefault();el.dataset.html=el.innerHTML;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+el.dataset.yt+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='YouTube 영상';el.replaceChildren(f);});}
-window.bindYt=bind;document.querySelectorAll('.yt').forEach(bind);})();
+window.ytCanEmbed=!inClaude;
+function embed(el,mute){if(inClaude||el.querySelector('iframe'))return;el.dataset.html=el.innerHTML;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+el.dataset.yt+'?autoplay=1&rel=0&playsinline=1&mute='+(mute?1:0);f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='YouTube 영상';f.style.cssText='display:block;width:100%;aspect-ratio:16/9;border:0';el.replaceChildren(f);}
+function bind(el){if(inClaude)return;var a=el.querySelector('a');if(!a)return;a.addEventListener('click',function(e){e.preventDefault();embed(el,false);});}
+window.bindYt=bind;document.querySelectorAll('.yt').forEach(bind);
+/* 작품 페이지를 열면 대표 영상을 바로 재생: 클릭으로 들어오면 소리와 함께, 주소로 바로 들어오면 브라우저 정책상 음소거로 시작 */
+window.mediaAuto=function(root){if(!root)return;var act=!!(navigator.userActivation&&navigator.userActivation.isActive);
+root.querySelectorAll(':scope > .shot.yt').forEach(function(el){embed(el,!act);});
+root.querySelectorAll(':scope > .shot video').forEach(function(v){v.muted=!act;var p=v.play();if(p&&p.catch)p.catch(function(err){if(err&&err.name==='NotAllowedError'&&!v.closest('[hidden]')){v.muted=true;v.play().catch(function(){});}});});};
+var hv=location.hash.slice(1);if(hv&&document.getElementById('v-'+hv)&&!document.getElementById('v-'+hv).hidden)window.mediaAuto(document.getElementById('v-'+hv));
+})();
 </script>
 <script>
 (window.oeReady||Promise.resolve()).then(() => {
@@ -1776,6 +1785,7 @@ html.gm #ga{display:block}
       renderPage();
     } else {
       wb.appendChild(cloneNodes(c.node));
+      if (c.t === 'trailer') { if (window.ytCanEmbed) $$('.yt', wb).forEach(y => { const l = y.querySelector('a'); if (l) l.click(); }); $$('video', wb).forEach(v => { const p = v.play(); if (p && p.catch) p.catch(err => { if (err && err.name === 'NotAllowedError' && !win.hidden) { v.muted = true; v.play().catch(() => {}); } }); }); }
       if (c.t === 'skill') { const lis = $$('.role li', wb); lis.forEach((li, j) => setTimeout(() => { li.classList.add('unl'); SFX.unl(); }, 260 + j * 200)); }
       markRead(i); footer();
     }
@@ -1845,7 +1855,7 @@ html.gm #ga{display:block}
   g('.wf .nx').addEventListener('click', () => { if (view === 'save') { closeWin(); view = 'map'; } }, true);
 
   /* ---------- on / off ---------- */
-  const on = withTitle => { if (R.classList.contains('oe-on')) return; R.classList.add('gm'); try { sessionStorage.setItem('gm', '1'); } catch (e) {} $$('video').forEach(v => v.pause()); hud(); bgOn(); if (withTitle) { showMap(); showTitle(); } else showMap(); };
+  const on = withTitle => { if (R.classList.contains('oe-on')) return; R.classList.add('gm'); try { sessionStorage.setItem('gm', '1'); } catch (e) {} $$('video').forEach(v => v.pause()); $$('.yt[data-html]').forEach(el => { if (el.closest('#ga')) return; el.innerHTML = el.dataset.html; el.removeAttribute('data-html'); if (window.bindYt) window.bindYt(el); }); hud(); bgOn(); if (withTitle) { showMap(); showTitle(); } else showMap(); };
   const off = () => { closeWin(true); achp.hidden = true; T.hidden = true; R.classList.remove('gm'); bgOff(); try { sessionStorage.removeItem('gm'); } catch (e) {} };
   g('.ctl .ex').addEventListener('click', () => { SFX.back(); setTimeout(off, 120); });
   g('.ctl .ach').addEventListener('click', openAch);
