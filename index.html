@@ -42,6 +42,7 @@ p{margin:0}
 html.lb-on,html.lb-on body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script>try{if(sessionStorage.getItem('gm')==='1')document.documentElement.classList.add('gm')}catch(e){}</script>
 <script>(function(){var show=true;try{show=!localStorage.getItem('oeIntro')}catch(e){}try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)show=false}catch(e){}var r;window.oeReady=new Promise(function(f){r=f});window.oeDone=r;if(show)document.documentElement.classList.add('oe-on');else r();})();</script>
 </head>
 <body>
@@ -159,7 +160,7 @@ a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2p
 </style>
 <header class="hd" id="hd"><div class="w">
   <a class="nm" href="#home">김도근</a>
-  <nav><a href="#work">작품</a><a href="#about">소개</a><a href="#contact">연락</a></nav>
+  <nav><a href="#work">작품</a><a href="#about">소개</a><a href="#contact">연락</a></nav><button type="button" class="gm-btn" aria-label="게임 모드로 보기" title="게임 모드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h12a4 4 0 0 1 3.9 4.9l-.8 3.4a2.2 2.2 0 0 1-3.8 1l-2.4-2.6H9.1l-2.4 2.6a2.2 2.2 0 0 1-3.8-1l-.8-3.4A4 4 0 0 1 6 9z"/><path d="M8 11.5v3M6.5 13h3"/><circle cx="15.5" cy="12.3" r=".6" fill="currentColor"/><circle cx="17.3" cy="14" r=".6" fill="currentColor"/></svg></button>
 </div></header>
 
 <main id="home-v">
@@ -1162,7 +1163,7 @@ html.fx .rv.in{opacity:1;transform:none}
     else {
       document.title = '김도근 게임 기획 포트폴리오';
       const el = h && h !== 'home' ? document.getElementById(h) : null;
-      if (el) requestAnimationFrame(() => jump(el.getBoundingClientRect().top + window.scrollY - 64));
+      if (el) requestAnimationFrame(() => jump(el.getBoundingClientRect().top + window.scrollY - hd.offsetHeight));
       else if (h === '' && cur) requestAnimationFrame(() => jump(homeY));
       else jump(0);
     }
@@ -1309,7 +1310,7 @@ window.bindYt=bind;document.querySelectorAll('.yt').forEach(bind);})();
 <script>
 {
   const TIPS = {
-    home: [['#work', 0, '궁금한 작품을 눌러 보세요. 중간중간 제가 짚어 드리겠습니다.'], ['#about .prof', 0, '소개란의 캐릭터가 바로 저입니다.'], ['.rules', 0, '여섯 작품에서 얻은 원칙입니다. 원칙마다 실제 사례가 붙어 있습니다.'], ['.ai', 0, '개인작 세 편은 AI와 함께 만들었습니다. 그때 쌓은 방식입니다.']],
+    home: [['#work', 0, '궁금한 작품을 눌러 보세요. 중간중간 제가 짚어 드리겠습니다.'], ['#about .prof', 0, '소개란의 캐릭터가 바로 저입니다.'], ['.rules', 0, '여섯 작품에서 얻은 원칙입니다. 원칙마다 실제 사례가 붙어 있습니다.'], ['.ai', 0, '개인작 세 편은 AI와 함께 만들었습니다. 그때 쌓은 방식입니다.'], ['#about .oe-mark', 0, '쉿, 이 로고의 눈을 세 번 눌러 보세요. 키보드라면 ↑↑↓↓←→←→BA입니다.']],
     pickles: [['.docs .doc', 0, '수식, 변수, 예외 처리까지 적은 실제 문서입니다. 눌러서 원본을 보세요.'], ['.role', 0, '기획부터 이펙트, 애니메이션, 사운드, UI까지 직접 만든 작품입니다.'], ['.flow', 0, '하루 약 2분, 15일 동안 이 흐름이 반복됩니다.'], ['.story li.key', 0, '"옮긴다"를 "깬다"로 바꾼 결정이 게임 전체를 바꿨습니다.'], ['.story .dev', 0, '막타 배율 덕분에, 무엇으로 마무리할지도 선택이 됩니다.'], ['.lesson', 0, '재미를 바꾸면 긴장도 다시 설계해야 한다는 걸 배웠습니다.'], ['.story li.key', 1, '기계를 안 쓰던 플레이어에게, 첫 기계를 미리 깔아 줬습니다.'], ['.det .tbl', 0, '하위권 실력 기준으로 역산해 게임 오버율을 68%에서 40%로 낮췄습니다.'], ['.etc li', 2, '첫날 할 일과 자막 색을 맞춰, 길을 잃지 않게 했습니다.']],
     se: [['.docs .doc', 0, '예외 상황까지 막아 둔 분배 알고리즘입니다. 프로그래머가 그대로 구현할 수 있게 썼습니다.'], ['.role', 0, '18인 팀의 PD이자 리드 기획으로, 캐릭터 디자인까지 맡았습니다.'], ['.flow', 0, '30cm짜리 식료품에게 마트는 거대한 전쟁터입니다.'], ['.story .steps li', 0, '"그래픽은 좋은데 공허하다"는 평가에서 출발했습니다.'], ['.story li.key', 0, '신선도 하나가 체력, 시간, 돈을 모두 맡습니다.'], ['.story .dev', 0, 'UMM..부터 BRUTAL까지, 콤보는 4단계입니다.'], ['.story li.key', 1, '아홉 칸 중 다섯 번만 고를 수 있어, 매 판 빌드가 달라집니다.'], ['.det .tbl', 0, '세계관의 4대 집단입니다. 집단마다 색이 정해져 있습니다.'], ['.etc li', 0, '18명 팀은 약속이 아니라 구조로 다시 묶었습니다.'], ['.etc li', 2, '주간 보고와 기획서 변환은 도구로 자동화했습니다.']],
     fables: [['.docs .doc', 0, '상점 가격은 고정 · 누적 인상 · 턴마다 초기화, 세 가지 방식으로 나눴습니다.'], ['.role', 0, '12인 팀의 PD로 기획과 최종 발표를 맡았습니다.'], ['.flow', 0, '잭팟이 나면 받을지, 한 칸 더 열지 고릅니다.'], ['.story .steps li', 1, '룰렛의 갈림길은 약 10%로 너무 드물었습니다.'], ['.story li.key', 0, 'Yacht 주사위처럼, 남길 칸을 고를 때마다 판단이 생깁니다.'], ['.story .dev', 0, '같은 문양 2개를 고정하면, 몰래 잭팟 확률이 오릅니다.'], ['.story .steps li', 5, '첫 딜러는 양초 컨셉의 캔들러입니다.'], ['.story .tbl', 0, '딜러가 바뀌면 공격 주기가 5턴에서 3턴으로 빨라집니다.'], ['.det .tbl', 0, '대부분의 Charm에 동화를 비튼 한 줄 설명을 붙였습니다.'], ['.etc li', 1, 'QA 피드백은 감이 아니라 족보별 데이터로 고쳤습니다.']],
@@ -1352,6 +1353,331 @@ window.bindYt=bind;document.querySelectorAll('.yt').forEach(bind);})();
   window.addEventListener('hashchange', () => setTimeout(arm, 60));
   (window.oeReady||Promise.resolve()).then(() => setTimeout(arm, 600));
 }
+</script>
+
+<!-- ================= GAME MODE (easter egg) ================= -->
+<style>
+@font-face{font-family:'GM Pixel';src:url(fonts/galmuri11-bold.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'GM Pixel';src:url(fonts/galmuri11.woff2) format('woff2');font-weight:400;font-display:swap}
+.gm-btn{display:inline-grid;place-items:center;width:34px;height:28px;margin-left:4px;padding:0;border:0;background:none;color:var(--sub);cursor:pointer;border-radius:6px;opacity:.55;transition:opacity .2s,color .2s}
+.gm-btn:hover,.gm-btn:focus-visible{opacity:1;color:var(--ink)}
+.gm-btn svg{width:22px;height:22px;display:block}
+.gm-hud,#gmTitle,#gmToasts,#gmBanner,#gmAch,.gm-scan{display:none}
+
+/* ---------- theme ---------- */
+html.gm{--bg:#0e0b1c;--ink:#f3f0ff;--sub:#a9a3c9;--line:#2d2852;--soft:#1b1736;--acc:#ffcf3a;--gm-panel:#161230;--gm-edge:#f3f0ff;--gm-red:#ff5a5a;--gm-grn:#5ff28f;--gm-cyan:#62e6ff;--gm-px:'GM Pixel','Pretendard Variable',Pretendard,monospace;color-scheme:dark}
+html.gm body{background:var(--bg) radial-gradient(#ffffff0d 1px,transparent 1.2px) 0 0/22px 22px}
+html.gm ::selection{background:var(--acc);color:#000}
+.gm .gm-btn{display:none}
+.gm .gm-scan{display:block;position:fixed;inset:0;z-index:55;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#00000026 2px 3px);mix-blend-mode:multiply}
+.gm h1,.gm h2,.gm h3,.gm h4,.gm .k,.gm .n,.gm dt,.gm .sh span,.gm .next span,.gm .back,.gm .item .go,.gm .facts b,.gm .rules b,.gm .tbl th,.gm .doc figcaption b,.gm .flow b{font-family:var(--gm-px);letter-spacing:0;font-weight:700}
+.gm a:focus-visible,.gm button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+/* pixel panel */
+.gm .gm-p,.gm .item,.gm .facts div,.gm .spec,.gm .flow div,.gm .dev,.gm .lesson,.gm .ai,.gm .prof,.gm .rules li,.gm .next,.gm .tbl,.gm .ft .w{background:var(--gm-panel);border:3px solid var(--gm-edge);border-radius:0;box-shadow:5px 5px 0 #000}
+
+/* header -> HUD */
+.gm .hd{background:#0e0b1cf2;border-bottom:3px solid var(--gm-edge)}
+.gm .hd .nm{font-family:var(--gm-px);font-weight:700}
+.gm .hd nav a{font-family:var(--gm-px);font-size:14px;color:var(--sub);text-decoration:none}
+.gm .hd nav a:hover{color:var(--acc)}
+.gm .gm-hud{display:flex;align-items:center;gap:14px;margin-left:auto;font-family:var(--gm-px);font-size:13px;color:var(--ink)}
+.gm-hud .lv{background:var(--acc);color:#000;padding:2px 8px;font-weight:700;white-space:nowrap}
+.gm-hud .xp{width:clamp(70px,12vw,150px);height:12px;border:2px solid var(--gm-edge);background:#000;position:relative}
+.gm-hud .xp i{position:absolute;inset:0 auto 0 0;width:0;background:repeating-linear-gradient(90deg,var(--gm-grn) 0 6px,#3bd170 6px 8px);transition:width .5s steps(8)}
+.gm-hud button{font:inherit;color:inherit;background:none;border:2px solid var(--line);padding:3px 8px;cursor:pointer;white-space:nowrap}
+.gm-hud button:hover{border-color:var(--acc);color:var(--acc)}
+.gm-hud .ex{border-color:var(--gm-red);color:var(--gm-red)}
+.gm .hd .w{gap:20px}
+
+/* home */
+.gm .intro h1{font-size:clamp(28px,4.4vw,52px);line-height:1.35;max-width:none;padding:34px clamp(20px,3vw,36px) 30px;border:4px solid var(--gm-edge);background:var(--gm-panel);box-shadow:6px 6px 0 #000;position:relative;margin-top:22px}
+.gm .intro h1::before{content:'김도근';position:absolute;top:-17px;left:18px;font-size:15px;line-height:1;background:var(--acc);color:#000;padding:7px 12px;border:3px solid var(--gm-edge)}
+.gm .intro h1::after{content:'▼';position:absolute;right:18px;bottom:10px;font-size:16px;color:var(--acc);animation:gmblink 1s steps(1) infinite}
+.gm .intro p{color:var(--sub)}
+.gm .facts{border:0;gap:14px;position:relative;padding-top:34px}
+.gm .facts::before{content:'STATUS';position:absolute;top:0;left:0;font-family:var(--gm-px);font-size:14px;color:var(--gm-cyan)}
+.gm .facts div{padding:16px 18px}
+.gm .facts .cnt,.gm .facts .pop{color:var(--acc)}
+.gm .facts span{color:var(--sub)}
+.gm .sh{border:0!important;padding-bottom:18px}
+.gm .sh h2::before,.gm .sec>h2::before,.gm .ft h2::before{content:attr(data-gm);display:block;font-size:13px;color:var(--gm-cyan);margin-bottom:6px}
+.gm .list{border:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:st}
+.gm .item{counter-increment:st;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;text-decoration:none;position:relative;transition:transform .12s steps(2),box-shadow .12s steps(2)}
+.gm .item:hover,.gm .item:focus-visible{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--acc)}
+.gm .item .cover{border-radius:0;border-bottom:3px solid var(--gm-edge);aspect-ratio:16/10}
+.gm .item .cover::before{content:'STAGE 0' counter(st);position:absolute;z-index:2;top:8px;left:8px;font-family:var(--gm-px);font-size:12px;background:#000;color:var(--acc);padding:3px 7px;border:2px solid var(--acc)}
+.gm .item.clr .cover::after{content:'CLEAR ★';position:absolute;z-index:2;right:8px;top:8px;font-family:var(--gm-px);font-size:12px;background:var(--gm-grn);color:#000;padding:3px 7px;border:2px solid #000;transform:rotate(4deg)}
+.gm .item>div:last-child{padding:16px 18px 20px}
+.gm .item h3{font-size:19px;line-height:1.35}
+.gm .item .k{font-size:12px;color:var(--gm-cyan)}
+.gm .item .d{font-size:15px;color:var(--sub);margin-top:8px}
+.gm .item .r{font-size:13.5px;color:var(--sub)}
+.gm .item .go{border:0;margin-top:14px;font-size:13px;color:var(--acc)}
+.gm .item .go::before{content:'▶ ';animation:gmblink 1s steps(1) infinite}
+.gm .about .sh{border:0}
+.gm .prof{padding:22px;border-top:3px solid var(--gm-edge)}
+.gm .ph0,.gm .prof img{border-radius:0;image-rendering:auto}
+.gm .kv dt{color:var(--gm-cyan);font-size:13px}
+.gm .rules{display:grid;gap:16px}
+.gm .rules li{padding:20px 22px!important;border-top:3px solid var(--gm-edge)!important}
+.gm .rules b{font-size:clamp(17px,1.8vw,20px)}
+.gm .rules b::before{content:'◆ ';color:var(--acc)}
+.gm .rules .rx .eg{border-left-color:var(--acc)}
+.gm .ai{padding:24px}
+.gm .ai h3::before{content:'SPECIAL';display:block;font-size:12px;color:var(--gm-red);margin-bottom:6px}
+.gm .ft .w{padding:24px;margin-bottom:40px}
+.gm .oe-mark{border:2px solid var(--gm-edge);border-radius:0}
+
+/* stage pages */
+.gm .back{font-size:14px;color:var(--ink);border:3px solid var(--gm-edge);padding:6px 12px;background:var(--gm-panel);box-shadow:4px 4px 0 #000;text-decoration:none}
+.gm .back:hover{color:var(--acc)}
+.gm .ph{position:relative}
+.gm .ph::before{content:'STAGE ' attr(data-stage);display:inline-block;font-family:var(--gm-px);font-size:13px;background:var(--gm-red);color:#fff;padding:3px 9px;border:2px solid var(--gm-edge);margin-bottom:10px}
+.gm .ph .k{color:var(--gm-cyan);font-size:13px}
+.gm .ph h1{text-shadow:4px 4px 0 #000}
+.gm .spec{padding:18px 20px;margin-top:32px;border-top:3px solid var(--gm-edge)}
+.gm .spec dt{color:var(--acc);font-size:12px}
+.gm .pv>.shot{border:4px solid var(--gm-edge);border-radius:0;box-shadow:6px 6px 0 #000;position:relative}
+.gm .pv>.shot::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0000002e 2px 3px)}
+.gm .sec{border-bottom:3px dashed var(--line)}
+.gm .sec>h2{font-size:clamp(20px,2vw,24px)}
+.gm .role{counter-reset:sk;position:relative;padding-left:26px!important;border-left:3px solid var(--line)}
+.gm .role li{counter-increment:sk;position:relative;padding:14px 0 14px 4px!important;border:0!important;opacity:.35;transition:opacity .3s steps(3)}
+.gm .role li::before{content:'';position:absolute;left:-36px;top:20px;width:14px;height:14px;background:var(--bg);border:3px solid var(--line);transition:background .2s,border-color .2s}
+.gm .role li{padding-top:34px!important}
+.gm .role li::after{content:'SKILL ' counter(sk) ' · LOCKED';position:absolute;top:12px;left:4px;font-family:var(--gm-px);font-size:11px;color:var(--sub)}
+.gm .role li.unl{opacity:1}
+.gm .role li.unl::before{background:var(--acc);border-color:var(--gm-edge);box-shadow:0 0 0 3px #000,0 0 14px var(--acc)}
+.gm .role li.unl::after{content:'SKILL ' counter(sk) ' · UNLOCKED';color:var(--gm-grn)}
+.gm .flow{border:0;gap:26px 30px;padding-top:6px}
+.gm .flow div{padding:14px 16px!important;border-left:3px solid var(--gm-edge)!important;position:relative;flex:1 1 150px}
+.gm .flow div+div::before{content:'▶';position:absolute;left:-26px;top:50%;transform:translateY(-50%);color:var(--acc);font-size:14px}
+.gm .flow div.on{border-color:var(--acc)!important;box-shadow:5px 5px 0 #000,0 0 0 3px var(--acc) inset}
+.gm .flow div.on::after{content:'▼ HERE';position:absolute;top:-22px;left:10px;font-family:var(--gm-px);font-size:11px;color:var(--acc);animation:gmblink 1s steps(1) infinite}
+.gm .story .n{display:inline-block;font-size:12px;background:var(--acc);color:#000;padding:2px 8px}
+.gm .story .n::before{content:'QUEST · '}
+.gm .story h3::after{background:var(--acc)!important}
+.gm .steps{border-left:3px solid var(--line)}
+.gm .steps li::before{border-radius:0!important;background:var(--bg)!important;border:3px solid var(--sub)!important;width:13px!important;height:13px!important;left:-8px!important;box-shadow:none!important}
+.gm .steps li.key::before{background:var(--acc)!important;border-color:var(--gm-edge)!important}
+.gm .steps li.key em{color:var(--acc)}
+.gm .shot{border-radius:0}
+.gm .gal .shot{border:3px solid var(--gm-edge)}
+.gm .dev{padding:6px 20px 18px;margin-top:28px}
+.gm .dev h4{color:var(--gm-cyan)}
+.gm .dev h4::before{content:'DEV LOG · '}
+.gm .lesson{padding:16px 20px 16px 20px;margin-top:28px;max-width:none;background:var(--gm-panel)!important;border:3px solid var(--acc)!important}
+.gm .lesson::before{content:'TIP';display:block;font-family:var(--gm-px);font-size:12px;color:var(--acc);margin-bottom:4px}
+.gm .hl{background-image:linear-gradient(transparent 60%,#ffcf3a40 60%)}
+.gm .kw::after{opacity:.35}
+.gm .tbl{padding:4px 16px;margin-top:18px}
+.gm .tbl tr{border-bottom-color:var(--line)}
+.gm .num{color:var(--acc)}
+.gm .docs-lead{color:var(--sub)}
+.gm .doc-shot{border:4px solid var(--gm-edge);border-radius:0;box-shadow:6px 6px 0 #000}
+.gm .doc-shot::before{content:'★ RARE ITEM';position:absolute;z-index:2;top:8px;left:8px;font-family:var(--gm-px);font-size:11px;background:#7a3cff;color:#fff;padding:3px 7px;border:2px solid #000}
+.gm .doc-shot::after{font-family:var(--gm-px);color:#111}
+.gm .doc-shot:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--acc)}
+.gm .doc figcaption b{color:var(--acc)}
+.gm .next{margin-top:40px;padding:24px 26px;text-decoration:none}
+.gm .next span{color:var(--gm-cyan);font-size:13px}
+.gm .next span::before{content:'NEXT STAGE · '}
+.gm .next b{text-shadow:3px 3px 0 #000}
+.gm .next:hover{box-shadow:8px 8px 0 var(--acc)}
+.gm .small a,.gm .note a{color:var(--acc)}
+.gm .guide .bub{background:var(--gm-panel);color:var(--ink);border:3px solid var(--gm-edge);border-radius:0;box-shadow:5px 5px 0 #000;font-family:var(--gm-px);font-size:13.5px;line-height:1.6}
+.gm .guide .bub::after{background:var(--gm-panel);border-color:var(--gm-edge);border-width:0 3px 3px 0;border-style:solid}
+.gm .yt .play{border-radius:0!important}
+
+/* overlays */
+.gm #gmToasts{display:flex;flex-direction:column;gap:10px;position:fixed;z-index:120;top:84px;right:16px;pointer-events:none}
+.gm-toast{font-family:var(--gm-px);background:var(--gm-panel);color:var(--ink);border:3px solid var(--gm-edge);box-shadow:5px 5px 0 #000;padding:10px 14px;min-width:220px;max-width:300px;animation:gmtoast 3.4s steps(6) both}
+.gm-toast small{display:block;font-size:11px;color:var(--acc)}
+.gm-toast b{display:block;font-size:14.5px;line-height:1.4}
+.gm-toast span{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.gm-toast.lvl{border-color:var(--gm-grn)}.gm-toast.lvl small{color:var(--gm-grn)}
+.gm #gmBanner{display:block;position:fixed;z-index:110;left:0;right:0;top:42%;text-align:center;pointer-events:none;font-family:var(--gm-px);opacity:0}
+#gmBanner.go{animation:gmbanner 1.6s steps(8) both}
+#gmBanner small{display:block;font-size:clamp(14px,2vw,18px);color:var(--gm-cyan);text-shadow:3px 3px 0 #000}
+#gmBanner b{display:block;font-size:clamp(34px,7vw,76px);color:var(--acc);text-shadow:5px 5px 0 #000,-2px -2px 0 #000}
+#gmBanner.clear b{color:var(--gm-grn)}
+#gmBanner::before{content:'';position:absolute;left:0;right:0;top:-18px;bottom:-18px;background:#000c;z-index:-1}
+#gmTitle.on{display:flex;position:fixed;inset:0;z-index:150;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#07050f radial-gradient(#ffffff1f 1px,transparent 1.4px) 0 0/26px 26px;font-family:'GM Pixel',monospace;color:#f3f0ff;text-align:center;padding:24px}
+#gmTitle .t1{font-size:clamp(13px,1.6vw,16px);color:#a9a3c9}
+#gmTitle .t2{font-size:clamp(40px,8vw,96px);line-height:1.05;color:#ffcf3a;text-shadow:6px 6px 0 #000,0 0 30px #ffcf3a55;margin:6px 0}
+#gmTitle .t3{font-size:clamp(15px,2vw,22px);color:#62e6ff}
+#gmTitle ul{list-style:none;margin:38px 0 0;padding:0;display:grid;gap:12px;font-size:clamp(15px,1.8vw,18px)}
+#gmTitle li button{font:inherit;color:#a9a3c9;background:none;border:0;cursor:pointer;padding:4px 10px}
+#gmTitle li button::before{content:'▶ ';visibility:hidden;color:#ffcf3a}
+#gmTitle li button.sel,#gmTitle li button:hover{color:#fff}
+#gmTitle li button.sel::before{visibility:visible;animation:gmblink .8s steps(1) infinite}
+#gmTitle li button:focus-visible{outline:none}
+#gmTitle .ps{margin-top:30px;font-size:13px;color:#ffcf3a;animation:gmblink 1s steps(1) infinite}
+#gmTitle .hint{position:absolute;bottom:18px;left:0;right:0;font-size:12px;color:#6d6890}
+#gmTitle img{width:64px;height:auto;margin-bottom:12px;border:2px solid #f3f0ff;padding:5px 7px;background:#000}
+#gmAch.on{display:grid;place-items:center;position:fixed;inset:0;z-index:140;background:#000b;padding:20px}
+#gmAch .box{width:min(560px,100%);max-height:86vh;overflow:auto;background:#161230;color:#f3f0ff;border:4px solid #f3f0ff;box-shadow:8px 8px 0 #000;padding:22px 22px 18px;font-family:'GM Pixel',monospace}
+#gmAch h2{font-size:20px;margin:0 0 4px;color:#ffcf3a}
+#gmAch p.s{font-size:13px;color:#a9a3c9;margin:0 0 16px}
+#gmAch ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#gmAch li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;padding:9px 10px;border:2px solid #2d2852;background:#0e0b1c}
+#gmAch li i{font-style:normal;font-size:20px;text-align:center;filter:grayscale(1);opacity:.4}
+#gmAch li b{display:block;font-size:14px}
+#gmAch li span{display:block;font-size:12px;color:#a9a3c9;font-family:'Pretendard Variable',Pretendard,sans-serif}
+#gmAch li.got{border-color:#ffcf3a}
+#gmAch li.got i{filter:none;opacity:1}
+#gmAch li:not(.got) b{color:#6d6890}
+#gmAch .cl{margin-top:16px;font:inherit;font-size:14px;background:#ffcf3a;color:#000;border:3px solid #000;padding:6px 16px;cursor:pointer}
+html.gm-title{overflow:hidden}.gm-title .guide{visibility:hidden}
+@keyframes gmblink{50%{opacity:0}}
+@keyframes gmtoast{0%{opacity:0;transform:translateX(40px)}10%,85%{opacity:1;transform:none}100%{opacity:0;transform:translateX(40px)}}
+@keyframes gmbanner{0%{opacity:0;transform:scale(1.4)}15%,75%{opacity:1;transform:none}100%{opacity:0}}
+@media(max-width:900px){.gm .list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+  .gm .list{grid-template-columns:1fr}
+  .gm .hd nav{display:none}
+  .gm .gm-hud{gap:8px;font-size:12px}
+  .gm-hud .xp{width:56px}
+  .gm-hud .ach .lb,.gm-hud .snd .lb{display:none}
+  .gm .facts{grid-template-columns:1fr}
+  .gm .flow div+div::before{content:'▼';left:14px;top:-22px;transform:none}
+  .gm .flow{flex-direction:column;gap:30px}
+  .gm .flow div{flex:none}
+  .gm .flow div.on::after{left:auto;right:10px}
+  .gm #gmToasts{top:auto;bottom:90px;right:10px;left:10px;align-items:flex-end}
+}
+@media (prefers-reduced-motion:reduce){.gm *,#gmTitle *{animation:none!important;transition:none!important}}
+</style>
+<div class="gm-scan" aria-hidden="true"></div>
+<div id="gmToasts" aria-live="polite"></div>
+<div id="gmBanner" aria-hidden="true"><small></small><b></b></div>
+<div id="gmTitle" role="dialog" aria-modal="true" aria-label="게임 모드 시작 화면">
+  <img src="img/oddengine-mark.svg" alt="">
+  <p class="t1">OddEngine presents</p>
+  <p class="t2">KIM DOGEUN</p>
+  <p class="t3">GAME DESIGNER · PORTFOLIO</p>
+  <ul>
+    <li><button type="button" data-a="new" class="sel">새 게임</button></li>
+    <li><button type="button" data-a="cont">이어하기</button></li>
+    <li><button type="button" data-a="quit">일반 모드로 돌아가기</button></li>
+  </ul>
+  <p class="ps">PRESS START</p>
+  <p class="hint">↑↓ 선택 · Enter 결정 · 내용은 일반 모드와 같습니다</p>
+</div>
+<div id="gmAch" role="dialog" aria-modal="true" aria-label="업적"><div class="box"><h2>🏆 업적</h2><p class="s"></p><ul></ul><button type="button" class="cl">닫기</button></div></div>
+<script>
+(() => {
+  const R = document.documentElement, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const STAGES = ['pickles','se','fables','duel','site','archive'];
+  const LS = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem('gm.' + k)); localStorage.setItem('gm.' + k, JSON.stringify(v)); } catch (e) { return null; } };
+  const st = Object.assign({xp:0, seen:{}, clear:{}, ach:{}, docs:{}, snd:true}, LS('state') || {});
+  const save = () => LS('state', st);
+  const title = v => { const h = $('#v-' + v + ' h1'); return h ? (h.getAttribute('aria-label') || h.textContent).trim() : v; };
+
+  /* ---- labels (same content, game words on top) ---- */
+  const LAB = [['.role','SKILL TREE'],['.flow','GAME LOOP'],['.story','MAIN QUEST'],['.docs-grid','INVENTORY'],['.tbl','DATA']];
+  $$('.sec>h2').forEach(h => { const s = h.parentElement; let l = 'SIDE QUEST'; if (s.classList.contains('det')) l = 'DATA'; else for (const [q, t] of LAB) if (s.querySelector(q)) { l = t; break; } h.dataset.gm = l; });
+  $$('.sh h2').forEach(h => { h.dataset.gm = h.closest('#work') ? 'STAGE SELECT' : 'CHARACTER'; });
+  const ab = $$('#about .sh h2'); if (ab[1]) ab[1].dataset.gm = 'PASSIVE SKILLS'; if (ab[2]) ab[2].dataset.gm = 'SIDE QUESTS';
+  { const f = $('.ft h2'); if (f) f.dataset.gm = 'SAVE POINT'; }
+  STAGES.forEach((v, i) => { const p = $('#v-' + v + ' .ph'); if (p) p.dataset.stage = '0' + (i + 1); });
+
+  /* ---- sound ---- */
+  let ac = null;
+  const tone = (seq, type) => {
+    if (!st.snd || !R.classList.contains('gm')) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      let t = ac.currentTime;
+      seq.forEach(([f, d]) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type || 'square'; o.frequency.value = f; g.gain.setValueAtTime(.045, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d); t += d * .9; });
+    } catch (e) {}
+  };
+  const SFX = { sel: () => tone([[660,.05]]), ok: () => tone([[523,.07],[784,.1]]), ach: () => tone([[523,.08],[659,.08],[784,.08],[1047,.16]]), lvl: () => tone([[392,.08],[523,.08],[659,.08],[784,.08],[1047,.22]], 'triangle'), clr: () => tone([[784,.1],[988,.1],[1175,.1],[1568,.28]]), unl: () => tone([[880,.04],[1320,.06]]), back: () => tone([[440,.06],[330,.08]]) };
+
+  /* ---- HUD ---- */
+  const hud = document.createElement('div'); hud.className = 'gm-hud';
+  hud.innerHTML = '<span class="lv">LV 1</span><span class="xp" title="경험치"><i></i></span><button type="button" class="ach">🏆 <span class="lb">업적 </span><span class="c">0</span></button><button type="button" class="snd">♪<span class="lb"> 소리</span> <span class="o">ON</span></button><button type="button" class="ex">EXIT</button>';
+  $('.hd .w').appendChild(hud);
+  const lvOf = x => 1 + Math.floor(x / 100);
+  const drawHud = () => { hud.querySelector('.lv').textContent = 'LV ' + lvOf(st.xp); hud.querySelector('.xp i').style.width = (st.xp % 100) + '%'; hud.querySelector('.ach .c').textContent = Object.keys(st.ach).length + '/' + ACH.length; hud.querySelector('.snd .o').textContent = st.snd ? 'ON' : 'OFF'; };
+
+  /* ---- toasts / banner ---- */
+  const toast = (small, b, span, cls) => { const t = document.createElement('div'); t.className = 'gm-toast ' + (cls || ''); t.innerHTML = '<small></small><b></b>' + (span ? '<span></span>' : ''); t.querySelector('small').textContent = small; t.querySelector('b').textContent = b; if (span) t.querySelector('span').textContent = span; $('#gmToasts').appendChild(t); setTimeout(() => t.remove(), 3500); };
+  const banner = (small, big, cls) => { const b = $('#gmBanner'); b.className = cls || ''; b.querySelector('small').textContent = small; b.querySelector('b').textContent = big; void b.offsetWidth; b.classList.add('go'); };
+
+  /* ---- achievements ---- */
+  const ACH = [
+    ['start','🎮','PRESS START','게임 모드를 켰습니다'],
+    ...STAGES.map(v => ['clr_' + v, '★', title(v) + ' 클리어', '작품 페이지를 끝까지 읽었습니다']),
+    ['docs','📜','문서 수집가','실제 기획 문서를 3개 열어 봤습니다'],
+    ['char','🧑‍💻','캐릭터 확인','소개와 작업 원칙을 끝까지 봤습니다'],
+    ['save','💾','세이브 포인트','연락처에 도착했습니다'],
+    ['all','👑','올 클리어','6개 스테이지를 모두 클리어했습니다'],
+  ];
+  const gainXp = n => { const before = lvOf(st.xp); st.xp += n; save(); drawHud(); const after = lvOf(st.xp); if (after > before) { SFX.lvl(); toast('LEVEL UP!', 'LV ' + after, '기획을 이해하는 레벨이 올랐습니다', 'lvl'); } };
+  const unlock = id => { if (st.ach[id] || !R.classList.contains('gm')) return; const a = ACH.find(x => x[0] === id); if (!a) return; st.ach[id] = Date.now(); save(); drawHud(); SFX.ach(); toast('🏆 업적 달성', a[2], a[3]); gainXp(25); };
+  const openAch = () => { const box = $('#gmAch'); box.querySelector('.s').textContent = Object.keys(st.ach).length + ' / ' + ACH.length + ' 달성 · 경험치 ' + st.xp; box.querySelector('ul').innerHTML = ''; ACH.forEach(([id, ic, nm, ds]) => { const li = document.createElement('li'); if (st.ach[id]) li.className = 'got'; li.innerHTML = '<i></i><div><b></b><span></span></div>'; li.querySelector('i').textContent = ic; li.querySelector('b').textContent = st.ach[id] ? nm : '???'; li.querySelector('span').textContent = ds; box.querySelector('ul').appendChild(li); }); box.classList.add('on'); box.querySelector('.box').scrollTop = 0; SFX.ok(); box.querySelector('.cl').focus({preventScroll:true}); };
+  $('#gmAch').addEventListener('click', e => { if (e.target.id === 'gmAch' || e.target.classList.contains('cl')) { $('#gmAch').classList.remove('on'); SFX.back(); } });
+
+  /* ---- progress tracking (only counts in game mode) ---- */
+  const markClears = () => STAGES.forEach(v => { const a = $('.item[href="#' + v + '"]'); if (a) a.classList.toggle('clr', !!st.clear[v]); });
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting || !R.classList.contains('gm')) return;
+    const el = e.target, key = el.dataset.gmk;
+    if (el.matches('.role li')) { if (!el.classList.contains('unl')) { el.classList.add('unl'); SFX.unl(); } return; }
+    if (st.seen[key]) return; st.seen[key] = 1; save();
+    if (el.matches('.next')) { const v = el.closest('.pv').id.slice(2); if (!st.clear[v]) { st.clear[v] = 1; save(); markClears(); SFX.clr(); banner('STAGE 0' + (STAGES.indexOf(v) + 1), 'STAGE CLEAR!', 'clear'); gainXp(50); unlock('clr_' + v); if (STAGES.every(s => st.clear[s])) setTimeout(() => unlock('all'), 1200); } }
+    else if (el.matches('.ai')) unlock('char');
+    else if (el.matches('.ft')) unlock('save');
+    else gainXp(10);
+  }), {rootMargin: '0px 0px -30% 0px'});
+  $$('.sec>h2, .next, .ai, .ft, .facts, #work .sh').forEach((el, i) => { el.dataset.gmk = 'k' + i; io.observe(el); });
+  const roleIo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && R.classList.contains('gm') && !e.target.classList.contains('unl')) { const lis = [...e.target.parentElement.children]; e.target.classList.add('unl'); SFX.unl(); } }), {rootMargin: '0px 0px -25% 0px'});
+  $$('.role li').forEach(li => roleIo.observe(li));
+  document.addEventListener('click', e => {
+    if (!R.classList.contains('gm')) return;
+    const d = e.target.closest('.doc-shot'); if (d) { st.docs[d.dataset.full] = 1; save(); gainXp(15); if (Object.keys(st.docs).length >= 3) unlock('docs'); return; }
+    if (e.target.closest('.item, .next, .back, .hd nav a, .hd .nm')) SFX.sel();
+  }, true);
+  const onRoute = () => { if (!R.classList.contains('gm')) return; const h = location.hash.slice(1); const i = STAGES.indexOf(h); if (i >= 0) { setTimeout(() => { banner('STAGE 0' + (i + 1), title(h)); SFX.ok(); }, 80); } };
+  addEventListener('hashchange', onRoute);
+
+  /* ---- title screen ---- */
+  const T = $('#gmTitle'); let sel = 0;
+  const btns = () => [...T.querySelectorAll('li button')].filter(b => !b.parentElement.hidden);
+  const setSel = i => { const b = btns(); sel = (i + b.length) % b.length; b.forEach((x, j) => x.classList.toggle('sel', j === sel)); };
+  const showTitle = () => { T.querySelector('[data-a=cont]').parentElement.hidden = !(st.xp > 0); setSel(0); T.classList.add('on'); R.classList.add('gm-title'); setTimeout(() => btns()[0].focus({preventScroll:true}), 30); };
+  const hideTitle = () => { T.classList.remove('on'); R.classList.remove('gm-title'); };
+  const act = a => {
+    if (a === 'quit') { hideTitle(); off(); return; }
+    if (a === 'new') { Object.assign(st, {xp:0, seen:{}, clear:{}, ach:{}, docs:{}}); save(); $$('.role li').forEach(li => li.classList.remove('unl')); }
+    hideTitle(); markClears(); drawHud(); SFX.ok(); unlock('start');
+    const h = location.hash.slice(1), i = STAGES.indexOf(h); if (i >= 0) banner('STAGE 0' + (i + 1), title(h)); else banner('KIM DOGEUN', 'GAME START');
+  };
+  T.addEventListener('click', e => { const b = e.target.closest('li button'); if (b) act(b.dataset.a); });
+  T.addEventListener('mousemove', e => { const b = e.target.closest('li button'); if (b) { const i = btns().indexOf(b); if (i !== sel) { setSel(i); SFX.sel(); } } });
+  addEventListener('keydown', e => {
+    if (T.classList.contains('on')) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setSel(sel + (e.key === 'ArrowDown' ? 1 : -1)); btns()[sel].focus({preventScroll:true}); SFX.sel(); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(btns()[sel].dataset.a); } else if (e.key === 'Escape') { hideTitle(); off(); } return; }
+    if (e.key === 'Escape' && $('#gmAch').classList.contains('on')) $('#gmAch').classList.remove('on');
+  });
+
+  /* ---- on / off ---- */
+  const on = withTitle => { if (R.classList.contains('oe-on')) return; R.classList.add('gm'); try { sessionStorage.setItem('gm', '1'); } catch (e) {} drawHud(); markClears(); if (withTitle) showTitle(); };
+  const off = () => { R.classList.remove('gm'); try { sessionStorage.removeItem('gm'); } catch (e) {} $$('.gm-toast').forEach(t => t.remove()); $('#gmAch').classList.remove('on'); };
+  hud.querySelector('.ex').addEventListener('click', () => { SFX.back(); setTimeout(off, 120); });
+  hud.querySelector('.ach').addEventListener('click', openAch);
+  hud.querySelector('.snd').addEventListener('click', () => { st.snd = !st.snd; save(); drawHud(); SFX.sel(); });
+  window.gmToggle = () => R.classList.contains('gm') ? off() : on(true);
+
+  /* triggers: header button, Konami code, tap the OddEngine eye 3x */
+  { const b = $('.gm-btn'); if (b) b.addEventListener('click', () => on(true)); }
+  const KON = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a']; let kp = 0;
+  addEventListener('keydown', e => { if (T.classList.contains('on')) return; const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; kp = k === KON[kp] ? kp + 1 : (k === KON[0] ? 1 : 0); if (kp === KON.length) { kp = 0; if (!R.classList.contains('gm')) on(true); } });
+  { let n = 0, t = 0; const m = $('.oe-mark'); if (m) { m.style.cursor = 'pointer'; m.addEventListener('click', () => { const now = Date.now(); n = now - t < 700 ? n + 1 : 1; t = now; if (n >= 3) { n = 0; if (!R.classList.contains('gm')) on(true); } }); } }
+
+  if (R.classList.contains('gm')) { drawHud(); markClears(); }
+})();
 </script>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="기획 문서 크게 보기"><button type="button" class="x" aria-label="닫기">×</button><p></p><img alt=""></div>
