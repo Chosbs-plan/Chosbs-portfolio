@@ -473,28 +473,22 @@ html.fx .rv.in{opacity:1;transform:none}
 <style>
 .shot{border-radius:6px;overflow:hidden;background:var(--soft)}
 .shot img{display:block;width:100%;height:auto}
-.t3{margin:28px 0 0}
-.t3:has(.fail){display:none}
-.toy3d{position:relative;border-radius:6px;overflow:hidden;background:#17100e;user-select:none;-webkit-user-select:none}
-.toy3d canvas{display:block}
-.toy3d[data-toy=break]{cursor:pointer}
-.toy3d .hud{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.toy3d .combo{position:absolute;right:16px;top:12px;font-size:13px;font-weight:700;letter-spacing:1.5px;color:#ffd27a;opacity:.85}
-.toy3d .combo b{display:inline-block;font-size:28px;margin-left:6px;font-variant-numeric:tabular-nums}
-.toy3d .combo.go b{animation:t3cb .35s cubic-bezier(.2,.8,.3,1)}
-@keyframes t3cb{0%{transform:scale(1.7);color:#fff}100%{transform:none}}
-.toy3d .crack{position:absolute;width:min(420px,70%);aspect-ratio:1;transform:translate(-50%,-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200' fill='none' stroke='white' stroke-linecap='round'%3E%3Cg stroke-width='1.6' opacity='.85'%3E%3Cpath d='M0 0L18-62L24-96M0 0L66-30L98-44M0 0L52 48L80 90M0 0L-8 70L-14 98M0 0L-58 40L-96 58M0 0L-70-22L-98-30M0 0L-30-66L-40-96'/%3E%3Cpath d='M12-40L30-38M44-20L40-4M34 32L14 40M-6 46L-30 30M-40-14L-28-34M-20-46L8-52' stroke-width='1'/%3E%3C/g%3E%3Ccircle r='9' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat;opacity:0}
-.toy3d .crack.go{animation:t3cr 1.1s ease-out}
-@keyframes t3cr{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}6%{opacity:.95;transform:translate(-50%,-50%) scale(1)}55%{opacity:.7}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
-.toy3d .pop{position:absolute;transform:translate(-50%,-50%);font-weight:800;font-size:clamp(18px,2.4vw,26px);color:#ffd84a;text-shadow:0 2px 0 #6a3a00,0 0 14px rgba(255,170,40,.55);white-space:nowrap;animation:t3pop 1.2s cubic-bezier(.2,.8,.3,1) forwards}
-@keyframes t3pop{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}14%{opacity:1;transform:translate(-50%,-70%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-260%) scale(1)}}
-.toy3d .hint{position:absolute;left:14px;bottom:10px;font-size:13px;color:rgba(255,255,255,.55);pointer-events:none}
-.toy3d .tag{position:absolute;bottom:12px;transform:translate(-50%,8px);font-size:14px;font-weight:600;color:#fff;opacity:0;transition:opacity .45s,transform .45s;white-space:nowrap;pointer-events:none}
-.toy3d .tag b{color:var(--acc);margin-right:6px;font-variant-numeric:tabular-nums}
-.toy3d .tag.on{opacity:1;transform:translate(-50%,0)}
-.t3 figcaption{font-size:14px;color:var(--sub);margin-top:8px}
-@media(max-width:600px){.toy3d .tag{font-size:12.5px}.toy3d .combo b{font-size:22px}}
-@media(prefers-reduced-motion:reduce){.toy3d .hint{display:none}}
+.pk3d-layer{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:40}
+.pk3d-fx{position:fixed;inset:0;pointer-events:none;z-index:41;overflow:hidden}
+.pk3d-fx .crack{position:absolute;width:300px;aspect-ratio:1;transform:translate(-50%,-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200' fill='none' stroke='%23555' stroke-linecap='round'%3E%3Cg stroke-width='1.6' opacity='.85'%3E%3Cpath d='M0 0L18-62L24-96M0 0L66-30L98-44M0 0L52 48L80 90M0 0L-8 70L-14 98M0 0L-58 40L-96 58M0 0L-70-22L-98-30M0 0L-30-66L-40-96'/%3E%3Cpath d='M12-40L30-38M44-20L40-4M34 32L14 40M-6 46L-30 30M-40-14L-28-34M-20-46L8-52' stroke-width='1'/%3E%3C/g%3E%3Ccircle r='9' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat;animation:pkcr 1.3s ease-out forwards}
+@keyframes pkcr{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}5%{opacity:.9;transform:translate(-50%,-50%) scale(1)}60%{opacity:.6}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+.pk3d-fx .pop{position:absolute;transform:translate(-50%,-50%);font-weight:800;font-size:24px;color:#f2b705;-webkit-text-stroke:1px #5a3800;text-shadow:0 2px 0 #5a3800;white-space:nowrap;animation:pkpop 1.2s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes pkpop{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}14%{opacity:1;transform:translate(-50%,-70%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-240%) scale(1)}}
+html.pk3d-aim,html.pk3d-aim *{cursor:crosshair!important}
+.rvbtn{display:none;margin-top:24px;font:inherit;font-size:15px;font-weight:600;color:#fff;background:var(--ink);border:0;border-radius:999px;padding:12px 22px}
+@media(hover:none) and (pointer:coarse){.rvbtn{display:inline-block}}
+.rvx{position:fixed;inset:0;z-index:100;background:#111;touch-action:none;-webkit-user-select:none;user-select:none}
+.rvx[hidden]{display:none}
+.rvx canvas{position:absolute;inset:0;width:100%;height:100%}
+.rvx .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:18px}
+.rvx .h{position:absolute;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));text-align:center;color:rgba(255,255,255,.6);font-size:14px;pointer-events:none}
+.rvx.shake{animation:rvsh .18s}
+@keyframes rvsh{0%{transform:translate(0,0)}30%{transform:translate(-6px,3px)}60%{transform:translate(4px,-2px)}100%{transform:none}}
 .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .gal figure{margin:0}
 .gal figcaption{font-size:14px;color:var(--sub);margin-top:8px}
@@ -583,7 +577,6 @@ html.fx .rv.in{opacity:1;transform:none}
         <li class="key"><em>결정</em><p>핵심 동사를 "옮긴다"에서 "깬다"로 뒤집었습니다. 도구 · 기계 · 콤보를 전부 파괴 중심으로 다시 짰습니다.</p></li>
         <li><em>대가</em><p>깨지면 손해라는 실패가 사라지자 긴장도 함께 사라졌습니다. 그래서 4일마다 오는 납부(미납 = 게임 오버), 죽으면 떼이는 사망 보험금, 플레이어를 공장 밖으로 밀어내는 카오스를 새 압박으로 만들었습니다.</p></li>
       </ol>
-      <figure class="t3"><div class="toy3d" data-toy="break" role="img" aria-label="피클병이 화면으로 날아와 깨지며 번 돈이 튀는 3D 연출"><div class="hud"><p class="combo">COMBO<b>0</b></p><i class="crack"></i></div><p class="hint">클릭하면 하나 더 던집니다</p></div><figcaption>깨는 순간 돈이 튀고, 연달아 깨면 콤보가 쌓입니다. 웹용으로 다시 만든 연출이라 병 모델과 숫자는 예시입니다.</figcaption></figure>
       <div class="gal" style="margin-top:28px">
         <figure><div class="shot"><img src="img/pk-combo.webp" alt="콤보 7과 보너스, 오른쪽에 파괴 획득 로그가 쌓이는 화면" loading="lazy" width="1100" height="619"></div><figcaption>콤보와 파괴 획득 로그: 깰 때마다 번 돈이 튑니다</figcaption></figure>
         <figure><div class="shot"><img src="img/pk-chaos.webp" alt="13일차, 번개가 내리치는 공장과 4억 단위 재화" loading="lazy" width="1100" height="619"></div><figcaption>후반의 카오스: 더 버틸지, 지금 나갈지</figcaption></figure>
@@ -605,7 +598,7 @@ html.fx .rv.in{opacity:1;transform:none}
         <li><em>문제</em><p>트리에서 해금하고 상점에서 다시 사는 2중 구매가 스트레스였습니다. 그리고 플레이어가 기계를 거의 쓰지 않았습니다. 기계가 왜 좋은지 몰랐습니다.</p></li>
         <li class="key"><em>결정</em><p>초반 장비 · 기계는 깬 병 수만큼 자연스럽게 열리게 바꾸고, 판을 크게 바꾸는 핵심 <span class="num">6개만</span> "트리에서 열고 상점에서 사는" 두 단계를 남겼습니다. 맵에는 서류 파쇄기를 처음부터 깔아 두어 기계의 손맛을 먼저 보게 했습니다.</p></li>
       </ol>
-      <figure class="t3"><div class="toy3d" data-toy="toys" role="img" aria-label="리볼버, 런닝머신, 모루 드론이 하나씩 열리며 작동하는 3D 연출"><p class="tag"><b>01</b>리볼버</p><p class="tag"><b>02</b>런닝머신</p><p class="tag"><b>03</b>모루 드론</p></div><figcaption>게임에 들어간 실제 모델입니다. 하나씩 열리고, 열린 뒤에는 각자 작동합니다.</figcaption></figure>
+      <button class="rvbtn" type="button">리볼버 쏴보기</button>
       <div class="gal" style="margin-top:28px">
         <figure><div class="shot"><img src="img/pk-tree.webp" alt="노드가 선으로 이어진 녹색 화면의 특성 트리" loading="lazy" width="1100" height="619"></div><figcaption>특성 트리</figcaption></figure>
         <figure><div class="shot"><img src="img/pk-office.webp" alt="상점 단말기가 있는 어두운 사무실" loading="lazy" width="1100" height="619"></div><figcaption>사무실: 번 돈으로 내일 부술 도구를 삽니다</figcaption></figure>
@@ -1868,7 +1861,7 @@ html.gm #ga{display:block}
   /* ---------- card window ---------- */
   const win = g('.win'), wb = g('.wb');
   let wi = -1, pages = null, pi = 0;
-  const cloneNodes = nodes => { const f = document.createElement('div'); nodes.forEach(n => { const c = n.cloneNode(true); f.appendChild(c); }); $$('[id]', f).forEach(e => e.removeAttribute('id')); $$('.t3', f).forEach(e => e.remove()); $$('.rv', f).forEach(e => e.classList.remove('rv')); $$('.hl,.lesson,.num,li.key,h3,.flow .on', f).forEach(e => e.classList.add('in')); $$('.tw,.tc', f).forEach(e => e.replaceWith(document.createTextNode(e.textContent))); $$('.yt', f).forEach(y => { try { window.bindYt && window.bindYt(y); } catch (e) {} }); $$('video', f).forEach(v => { v.removeAttribute('preload'); }); return f; };
+  const cloneNodes = nodes => { const f = document.createElement('div'); nodes.forEach(n => { const c = n.cloneNode(true); f.appendChild(c); }); $$('[id]', f).forEach(e => e.removeAttribute('id')); $$('.rvbtn', f).forEach(e => e.remove()); $$('.rv', f).forEach(e => e.classList.remove('rv')); $$('.hl,.lesson,.num,li.key,h3,.flow .on', f).forEach(e => e.classList.add('in')); $$('.tw,.tc', f).forEach(e => e.replaceWith(document.createTextNode(e.textContent))); $$('.yt', f).forEach(y => { try { window.bindYt && window.bindYt(y); } catch (e) {} }); $$('video', f).forEach(v => { v.removeAttribute('preload'); }); return f; };
   const markRead = i => { const key = cur.key + ':' + i; if (st.read[key]) return; st.read[key] = 1; save(); const b = hand[i]; if (b) { b.classList.add('rd'); b.querySelector('.hf').textContent = '펼친 카드 ✓'; } xp(10, b); const c = cur.cards[i]; if (c.t === 'quest') setTimeout(() => xp(10, b), 300); if (prog()) stageClear(); };
   const stageClear = () => {
     const k = cur.key;
@@ -1985,7 +1978,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 addEventListener('hashchange',close);})();
 </script>
 <script type="module">
-{const hs=[...document.querySelectorAll('.toy3d[data-toy]')];if(hs.length&&window.IntersectionObserver){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();import('./js/pk3d.js').then(m=>m.mount()).catch(e=>{console.warn(e);hs.forEach(h=>h.classList.add('fail'))})}},{rootMargin:'400px'});hs.forEach(h=>io.observe(h))}}
+{const DESK='(min-width: 1200px) and (orientation: landscape) and (hover: hover) and (pointer: fine)',v=document.getElementById('v-pickles');let P=null;const mod=()=>P||(P=import('./js/pk3d.js'));
+const chk=()=>{if(v&&!v.hidden&&matchMedia(DESK).matches)mod().then(m=>m.mountDesktop(v)).catch(e=>console.warn(e))};
+chk();addEventListener('hashchange',()=>setTimeout(chk,60));matchMedia(DESK).addEventListener('change',chk);
+document.querySelectorAll('.rvbtn').forEach(b=>b.addEventListener('click',()=>mod().then(m=>m.openRevolver()).catch(e=>console.warn(e))));}
 </script>
 </body>
 </html>
