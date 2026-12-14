@@ -1,8 +1,8 @@
 // 원본 소스 — 빌드: npx esbuild dev/pk3d.src.js --bundle --format=esm --minify --outfile=js/pk3d.js (three@0.170.0)
 // No More Pickles in Hell — 포트폴리오 3D 연출
 //  데스크톱(가로 넓은 화면 · 마우스): 페이지 왼쪽 여백에서 자연스럽게
-//    장치 1 — 피클병이 화면으로 날아와 깨지고 돈이 튐 (섹션에 들어올 때마다 한 번)
-//    장치 2 — 햄스터가 탄 모루 드론, 클릭하면 쏘는 리볼버, 피클병이 던져지는 런닝머신
+//    장치 1 — 피클병이 던져져 벨트에 실려 가다 끝에서 떨어져 깨지는 런닝머신
+//    장치 2 — 햄스터가 탄 모루 드론, 클릭하면 쏘는 리볼버
 //  모바일: "리볼버 쏴보기" 버튼 → 화면에 리볼버만, 터치하면 발사
 import {
   WebGLRenderer, Scene, PerspectiveCamera, HemisphereLight, DirectionalLight, PointLight, Group, Mesh,
@@ -291,58 +291,6 @@ function makeBreaker(parent) {
   };
 }
 
-/* 화면에 튄 피클 물: 2D 얼룩이 퍼지고 아래로 흘러내림 */
-function splat(fx, sx, sy, R) {
-  const pad = R * 2.5, cw = Math.ceil(pad * 2), ch = Math.ceil(pad * 2 + R * 2.6), dpr = Math.min(devicePixelRatio || 1, 2);
-  const c = document.createElement('canvas'); c.className = 'splat'; c.width = cw * dpr; c.height = ch * dpr;
-  c.style.cssText = `left:${sx - pad}px;top:${sy - pad}px;width:${cw}px;height:${ch}px`; fx.appendChild(c);
-  const g = c.getContext('2d'); g.scale(dpr, dpr);
-  const N = 72, ph = [rnd(0, 6), rnd(0, 6), rnd(0, 6)], rr = [];
-  for (let i = 0; i < N; i++) { const a = i / N * TAU; rr.push(0.8 + 0.11 * Math.sin(a * 3 + ph[0]) + 0.07 * Math.sin(a * 7 + ph[1]) + 0.04 * Math.sin(a * 15 + ph[2])); }
-  const spikes = Array.from({ length: 10 }, () => ({ a: rnd(0, TAU), l: rnd(0.25, 0.8), w: rnd(0.05, 0.11) }));
-  const dots = Array.from({ length: 30 }, () => { const a = rnd(0, TAU), d = rnd(1.05, 2.25); return { a, d, r: rnd(0.015, 0.06), e: rnd(1, 2.4) }; });
-  const drips = Array.from({ length: 4 }, (_, i) => { const a = (0.18 + i * 0.2 + rnd(-0.06, 0.06)) * Math.PI; return { x: Math.cos(a) * 0.7, y: Math.sin(a) * 0.62, w: rnd(0.1, 0.17), L: rnd(0.6, 2.1), s: rnd(0.7, 1.3) }; });
-  const t0 = performance.now();
-  // 얼룩 하나 = 몸통 + 흘러내림 + 튄 방울. 윤곽은 합친 모양 바깥에만 생기게: 진한 색으로 두껍게 칠한 뒤 위에 본색을 칠함
-  const shapes = (e, t) => {
-    const R2 = R * e, out = [];
-    out.push(g => { g.beginPath();
-      for (let i = 0; i <= N; i++) {
-        const a = i / N * TAU; let r = rr[i % N];
-        spikes.forEach(s => { const d = Math.abs(((a - s.a + Math.PI) % TAU + TAU) % TAU - Math.PI); r += s.l * Math.max(0, 1 - d / s.w) ** 2; });
-        const x = Math.cos(a) * r * R2, y = Math.sin(a) * r * R2; i ? g.lineTo(x, y) : g.moveTo(x, y);
-      } g.closePath(); });
-    drips.forEach(d => { // 처음엔 빠르게, 점점 느려지며 흘러내림 (위는 넓고 아래로 가늘어지다 끝에 방울)
-      const L = d.L * R * (1 - Math.exp(-Math.max(t - 0.15, 0) * d.s * 1.1)), x = d.x * R2, y = d.y * R2, w = d.w * R;
-      if (L < 2) return;
-      out.push(g => { g.beginPath(); g.moveTo(x - w, y - w * 0.4);
-        g.bezierCurveTo(x - w * 0.55, y + L * 0.35, x - w * 0.32, y + L * 0.7, x - w * 0.34, y + L);
-        g.arc(x, y + L, w * 0.42, Math.PI, 0, true);
-        g.bezierCurveTo(x + w * 0.32, y + L * 0.7, x + w * 0.55, y + L * 0.35, x + w, y - w * 0.4); g.closePath(); });
-    });
-    dots.forEach(d => { const x = Math.cos(d.a) * d.d * R2, y = Math.sin(d.a) * d.d * R2; out.push(g => { g.beginPath(); g.ellipse(x, y, d.r * R * d.e, d.r * R, d.a, 0, TAU); }); });
-    return out;
-  };
-  const draw = now => {
-    const t = Math.max(0, (now - t0) / 1000), e = 1 - Math.pow(1 - Math.min(t / 0.14, 1), 3);
-    g.clearRect(0, 0, cw, ch); g.save(); g.translate(pad, pad);
-    const sh = shapes(Math.max(e, 0.01), t);
-    g.strokeStyle = '#7a8122'; g.lineWidth = 3; g.lineJoin = 'round'; sh.forEach(f => { f(g); g.stroke(); });
-    const grd = g.createRadialGradient(-R * 0.2, -R * 0.25, R * 0.1, 0, R * 0.3, R * 2); grd.addColorStop(0, '#d7d585'); grd.addColorStop(0.5, '#bdbf47'); grd.addColorStop(1, '#a9ad34');
-    g.fillStyle = grd; sh.forEach(f => { f(g); g.fill(); });
-    g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineCap = 'round'; // 물 표면 반사
-    g.lineWidth = R * 0.06; g.beginPath(); g.arc(-R * 0.08, -R * 0.06, R * 0.5 * e, Math.PI * 1.08, Math.PI * 1.42); g.stroke();
-    g.lineWidth = R * 0.035; g.beginPath(); g.arc(-R * 0.08, -R * 0.06, R * 0.5 * e, Math.PI * 1.5, Math.PI * 1.56); g.stroke();
-    drips.forEach(d => { const L = d.L * R * (1 - Math.exp(-Math.max(t - 0.15, 0) * d.s * 1.1)); if (L < 8) return;
-      g.fillStyle = 'rgba(255,255,255,.6)'; g.beginPath(); g.ellipse(d.x * R * e - d.w * R * 0.14, d.y * R * e + L - d.w * R * 0.08, d.w * R * 0.09, d.w * R * 0.16, 0, 0, TAU); g.fill(); });
-    g.restore();
-    if (c.kill && !c.k0) c.k0 = t; // 스크롤로 벗어나면 빨리 사라짐
-    const ko = c.k0 ? clamp(1 - (t - c.k0) / 0.25, 0, 1) : 1;
-    c.style.opacity = String(0.7 * clamp((2.6 - t) / 0.9, 0, 1) * ko);
-    if (t < 2.6 && ko > 0) requestAnimationFrame(draw); else c.remove();
-  };
-  requestAnimationFrame(draw);
-}
 
 /* 런닝머신: 벨트에 흐르는 줄무늬를 입혀 돌아가게 */
 function setupBelt(TM) {
@@ -414,7 +362,6 @@ export async function mountDesktop(view) {
 
   const canvas = document.createElement('canvas'); canvas.className = 'pk3d-layer'; canvas.setAttribute('aria-hidden', 'true');
   document.body.appendChild(canvas);
-  const fx = document.createElement('div'); fx.className = 'pk3d-fx'; fx.setAttribute('aria-hidden', 'true'); document.body.appendChild(fx);
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5)); renderer.outputColorSpace = SRGBColorSpace; renderer.setClearColor(0, 0);
   const scene = new Scene(); lightUp(scene); useEnv(renderer);
@@ -427,47 +374,21 @@ export async function mountDesktop(view) {
   addEventListener('resize', resize); resize();
   const px = (x, y, z = 0) => { const k = (camZ - z) / camZ; return new Vector3((x - W / 2) * k, (H / 2 - y) * k, z); }; // 화면 px → 월드 (깊이 보정)
 
-  /* 장치 1: 날아와 화면에 부딪혀 깨지는 병 */
-  const JS1 = 88; let jarFly = null, hitY = 0;
-  const deb1 = makeBreaker(scene);
-  let fly = null, s1in = false;
-  const mid1 = () => { const r = stories[0].getBoundingClientRect(); return r.top < H * 0.55 && r.bottom > H * 0.45; };
-  function throwJar() {
-    if (!mid1() || fly) return; hitY = scrollY;
-    const L = col.getBoundingClientRect(), cx = (L.left + L.right) / 2;
-    const hb = col.firstElementChild ? col.firstElementChild.getBoundingClientRect().top + 60 : 0; const ty = clamp(Math.max(H * rnd(0.55, 0.62), hb + 200), 0, H - 140);
-    if (jarFly) scene.remove(jarFly); jarFly = makeJar(); jarFly.scale.setScalar(JS1); scene.add(jarFly);
-    fly = { t: 0, from: px(cx - 160, H + 140, -900), to: px(cx + rnd(-10, 20), ty, camZ * 0.72), spin: rnd(-0.6, 0.6) };
-  }
-  function smash() {
-    const p = jarFly.position.clone();
-    if (Math.abs(scrollY - hitY) > 140) { jarFly.visible = false; return; } // 이미 지나갔으면 깨지는 장면 생략
-    deb1.smash(jarFly, { unit: JS1, mode: 'screen', power: 1, slow: 0.62 });
-    const sp = p.clone().project(camera), sx = (sp.x * 0.5 + 0.5) * W, sy = (-sp.y * 0.5 + 0.5) * H;
-    const crack = document.createElement('i'); crack.className = 'crack'; crack.style.left = sx + 'px'; crack.style.top = sy + 'px'; fx.appendChild(crack);
-    setTimeout(() => crack.remove(), 1400);
-    splat(fx, sx + rnd(-8, 8), sy + rnd(-6, 6), 78);
-    [[-70, -30, 120], [62, -60, 85], [-6, -112, 240]].forEach(([dx, dy, v], i) => setTimeout(() => {
-      const d = document.createElement('span'); d.className = 'pop'; d.textContent = '+' + v; d.style.left = (sx + dx) + 'px'; d.style.top = (sy + dy) + 'px';
-      fx.appendChild(d); setTimeout(() => d.remove(), 1300);
-    }, 60 + i * 120));
-  }
-
-  /* 장치 2: 드론 · 리볼버 · 런닝머신 */
+  /* 장치 1: 피클병이 던져지는 런닝머신 · 장치 2: 모루 드론 · 리볼버 */
   const D = buildDrone(M); const droneG = new Group(); droneG.add(D.root); scene.add(droneG);
   const R = makeRevolver(M, 150); scene.add(R.hold);
   const treadG = new Group(), TM = new Group(); TM.add(M.treadmill.scene); treadG.add(TM); scene.add(treadG);
   TM.rotation.y = -0.95; // 3/4 뷰
   const belt = setupBelt(TM); // 벨트 윗면 높이·앞뒤 끝(cm)·흐르는 줄무늬 텍스처
   const SPEED = 62, JS = 28; // 벨트 속도(cm/s), 병 크기 배율
-  TM.add(groundShadow(TM));
+  const shadow = groundShadow(TM);
   const deb2 = makeBreaker(TM);
   const beltJars = []; let nextJar = 0.4;
-  const items = [droneG, R.hold, treadG]; items.forEach(o => o.visible = false);
+  const items = [droneG, R.hold]; [droneG, R.hold, treadG].forEach(o => o.visible = false);
   // 배치용 기준 상자(단위 배율 1, 기본 자세)
   const baseBox = o => { const b = new Box3().setFromObject(o); return { c: b.getCenter(new Vector3()), s: b.getSize(new Vector3()) }; };
   droneG.rotation.set(0.32, -0.5, 0); const DB = baseBox(droneG);
-  treadG.rotation.set(0.42, 0, 0); const TB = baseBox(treadG);
+  treadG.rotation.set(0.42, 0, 0); const TB = baseBox(treadG); TM.add(shadow); // 그림자는 크기 맞춤에서 뺌
   R.hold.rotation.set(0.12, -0.35, 0.04); const RB = baseBox(R.hold);
   function fitBand(o, B, cx, yTop, yBot, maxW, wob) { // 띠 안에서 최대 크기, 가운데 정렬
     const bandH = yBot - yTop, sc = Math.min(maxW / B.s.x, bandH / B.s.y);
@@ -475,19 +396,29 @@ export async function mountDesktop(view) {
     const p = px(cx, (yTop + yBot) / 2 + wob.dy, wob.z || 0);
     o.position.set(p.x - B.c.x * sc * wob.e, p.y - B.c.y * sc * wob.e, p.z);
   }
-  let s2k = 0, t = 0, gunRect = null;
+  let s1k = 0, s2k = 0, t = 0, gunRect = null;
+  const colX = st => { // 왼쪽 여백 전체: 화면 왼쪽 끝 ~ 본문 시작 전
+    const L = col.getBoundingClientRect(), tx = st.getBoundingClientRect().left, x0 = Math.max(16, L.left - 90), x1 = Math.min(tx - 28, L.right + 20);
+    return { w: x1 - x0, cx: (x0 + x1) / 2 };
+  };
 
+  function placeTread(rect, k) { // 장치 1 왼쪽 여백: '매력을 만든 장치' 제목 아래
+    const { w, cx } = colX(stories[0]);
+    const top = rect.top + (col.firstElementChild ? 56 : 0);
+    const y0 = Math.max(top, 84), y1 = Math.min(rect.bottom, H - 24), h = Math.min(y1 - y0, 400);
+    const e0 = clamp((y1 - y0 - 260) / 140, 0, 1) * k, e = 1 - Math.pow(1 - e0, 3);
+    fitBand(treadG, TB, cx, y0, y0 + h, Math.min(w, 430), { e: Math.max(e, 0.001), dy: (1 - e) * 60, z: -40 });
+    treadG.visible = e > 0.01;
+  }
   function placeItems(rect, k) {
-    const L = col.getBoundingClientRect();
-    const x0 = Math.max(16, L.left - 40), x1 = L.right - 10, w = x1 - x0, cx = (x0 + x1) / 2;
-    const y0 = Math.max(rect.top, 84), y1 = Math.min(rect.bottom, H - 24), h = y1 - y0;
-    const e0 = clamp((h - 420) / 160, 0, 1) * k, e = 1 - Math.pow(1 - e0, 3);
-    const ee = Math.max(e, 0.001), gap = 14;
-    fitBand(droneG, DB, cx - (1 - e) * 120, y0, y0 + h * 0.38 - gap, Math.min(w * 0.95, 300), { e: ee, dy: Math.sin(t * 2) * 6 - (1 - e) * 80 });
+    const { w, cx } = colX(stories[1]);
+    const y0 = Math.max(rect.top, 84), y1 = Math.min(rect.bottom, H - 24), h = Math.min(y1 - y0, 640);
+    const e0 = clamp((y1 - y0 - 380) / 160, 0, 1) * k, e = 1 - Math.pow(1 - e0, 3);
+    const ee = Math.max(e, 0.001), gap = 18;
+    fitBand(droneG, DB, cx - (1 - e) * 120, y0, y0 + h * 0.6 - gap, Math.min(w * 0.95, 380), { e: ee, dy: Math.sin(t * 2) * 6 - (1 - e) * 80 });
     droneG.rotation.set(0.32 + Math.sin(t * 1.3) * 0.04, -0.5 + Math.sin(t * 0.5) * 0.2, Math.sin(t * 1.7) * 0.05);
-    fitBand(R.hold, RB, cx, y0 + h * 0.39, y0 + h * 0.52, Math.min(w * 0.62, 170), { e: ee, dy: Math.sin(t * 1.6 + 1) * 4, z: 40 });
+    fitBand(R.hold, RB, cx, y0 + h * 0.62, y0 + h * 0.86, Math.min(w * 0.72, 230), { e: ee, dy: Math.sin(t * 1.6 + 1) * 4, z: 40 });
     R.hold.rotation.set(0.12, -0.35 + Math.sin(t * 0.7) * 0.1, 0.04);
-    fitBand(treadG, TB, cx + 4, y0 + h * 0.53 + gap, y1 - 4, Math.min(w * 1.02, 380), { e: ee, dy: (1 - e) * 60, z: -40 });
     items.forEach(o => o.visible = e > 0.01);
     if (e > 0.5) { // 리볼버 클릭 영역 (화면 px)
       const b = new Box3().setFromObject(R.hold); let l = 1e9, r = -1e9, tp = 1e9, bt = -1e9;
@@ -505,13 +436,13 @@ export async function mountDesktop(view) {
       nextJar = rnd(1.3, 2);
       const j = makeJar(); j.scale.setScalar(JS); TM.add(j);
       const bz = belt ? belt.zIn : -40;
-      beltJars.push({ j, st: 'air', t: 0, from: new Vector3(rnd(150, 190), 190, bz + DIR() * rnd(10, 40)), to: new Vector3(rnd(-14, 14), BELT_Y() + JAR.base * JS, bz + DIR() * rnd(14, 34)), spin: TAU * (Math.random() < 0.5 ? 1 : -1) });
+      beltJars.push({ j, st: 'air', t: 0, from: new Vector3(rnd(-200, -160), 120, bz + DIR() * rnd(60, 100)), to: new Vector3(rnd(-14, 14), BELT_Y() + JAR.base * JS, bz + DIR() * rnd(14, 34)), spin: TAU * (Math.random() < 0.5 ? 1 : -1) });
     }
     for (let i = beltJars.length - 1; i >= 0; i--) {
       const b = beltJars[i], j = b.j; b.t += dt;
       if (b.st === 'air') { // 한 바퀴 돌며 날아와서 똑바로 착지
         const k = Math.min(b.t / 0.7, 1);
-        j.position.lerpVectors(b.from, b.to, k); j.position.y += Math.sin(k * Math.PI) * 60;
+        j.position.lerpVectors(b.from, b.to, k); j.position.y += Math.sin(k * Math.PI) * 45;
         j.rotation.set(0, 0, (1 - k) * b.spin);
         if (k >= 1) { b.st = 'belt'; b.t = 0; }
       } else if (b.st === 'belt') { // 벨트 위에서 통통 튀다가 실려 감
@@ -539,27 +470,20 @@ export async function mountDesktop(view) {
     const dt = Math.min(clock.getDelta(), 1 / 20) * (window.__pk3dTS || 1); t += dt;
     const ok = mq.matches && !view.hidden;
     const v1 = vis(stories[0]), v2 = vis(stories[1]);
-    const in1 = ok && v1.r.top < H * 0.55 && v1.r.bottom > H * 0.45; // 장치 1이 화면 가운데에 오면 한 번
-    if (in1 && !s1in && !fly) setTimeout(throwJar, 250);
-    s1in = in1;
-    if (fly) {
-      fly.t += dt; const k = Math.min(fly.t / 0.6, 1), e = k * k;
-      jarFly.position.lerpVectors(fly.from, fly.to, e); jarFly.position.y += Math.sin(k * Math.PI) * 220;
-      jarFly.rotation.set(0.35 + k * 0.5, fly.spin + k * 1.1, (1 - k) * 2.4);
-      if (k >= 1) { smash(); fly = null; }
-    }
-    deb1.update(dt);
-    if (fx.childElementCount && Math.abs(scrollY - hitY) > 140) fx.querySelectorAll('.splat').forEach(c => c.kill = true), fx.querySelectorAll('.crack,.pop').forEach(e => e.remove());
+    const in1 = ok && v1.a > 300;
+    s1k = clamp(s1k + (in1 ? dt : -dt) * 2.2, 0, 1);
+    if (s1k > 0) { placeTread(v1.r, s1k); beltTick(dt); deb2.update(dt); }
+    else treadG.visible = false;
     const in2 = ok && v2.a > 360;
     s2k = clamp(s2k + (in2 ? dt : -dt) * 2.2, 0, 1);
     if (s2k > 0) {
       placeItems(v2.r, s2k);
       D.mixer.update(dt); D.spins.forEach(s => s.pivot.rotation.y += dt * 42 * s.dir);
       D.leds.forEach((l, i) => l.visible = Math.sin(t * 6 + i * 1.7) > -0.3);
-      R.update(dt); beltTick(dt); deb2.update(dt);
+      R.update(dt);
     } else { items.forEach(o => o.visible = false); gunRect = null; }
     renderer.render(scene, camera);
-    if (!fly && deb1.count === 0 && fx.childElementCount === 0 && s2k === 0 && !in1 && v1.a === 0) stop();
+    if (s1k === 0 && s2k === 0 && v1.a === 0 && v2.a === 0) stop();
   }
   function start() { if (running || !mq.matches || view.hidden || REDUCED()) return; running = true; canvas.style.display = ''; clock.start(); frame(); }
   function stop() { if (!running) return; running = false; cancelAnimationFrame(raf); clock.stop(); renderer.clear(); canvas.style.display = 'none'; document.documentElement.classList.remove('pk3d-aim'); }
@@ -612,4 +536,4 @@ export async function openRevolver() {
 }
 
 // 개발 확인용 (배포 페이지에서는 쓰지 않음)
-export const __lab = { loadAssets, lightUp, useEnv, makeJar, makeBreaker, setupBelt, groundShadow, splat, JAR };
+export const __lab = { loadAssets, lightUp, useEnv, makeJar, makeBreaker, setupBelt, groundShadow, JAR };
