@@ -166,7 +166,9 @@ async function loadAll() {
   const tex = (f, flip) => { const t = tl.load(BASE + f); t.colorSpace = SRGBColorSpace; t.flipY = true; return t; };
   const T = { gun: tex('t_gun.webp'), atlas: tex('t_hamster.webp'), drone: tex('t_drone.webp'), blur: tex('t_propblur.png'), anvil: tex('t_anvil.webp') };
   const names = ['revolver', 'treadmill', 'hamster', 'drone', 'anvil'];
-  const g = await Promise.all(names.map(n => gl.loadAsync(BASE + n + '.glb')));
+  const D = (await import(/* @vite-ignore */ new URL('./pk3d-models.js', import.meta.url).href)).default;
+  const ab = b => { const s = atob(b), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer; };
+  const g = await Promise.all(names.map(n => gl.parseAsync(ab(D[n]), BASE)));
   const M = Object.fromEntries(names.map((n, i) => [n, g[i]]));
   const assign = (root, fn) => root.traverse(c => { if (c.isMesh) { const m = fn(c.material.name || '', c); if (m) c.material = m; } });
   const std = o => new MeshStandardMaterial(o);
