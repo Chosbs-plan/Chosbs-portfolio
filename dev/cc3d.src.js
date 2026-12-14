@@ -1,13 +1,44 @@
 // 원본 소스 — 빌드: npx esbuild dev/pk3d.src.js dev/cc3d.src.js --bundle --splitting --format=esm --minify --outdir=js --chunk-names=chunk-[hash] (three@0.170.0)
 // 우당탕 건설단 — 포트폴리오 3D 연출 (데스크톱 가로화면 · 마우스일 때만)
-//   장치 1 — 동물 넷의 술래잡기: 술래(빨간 표시)가 쫓다가 잡으면, 잡힌 쪽이 멀리 밀쳐지며 새 술래가 됨. 술래만 높이 뜀
-//   장치 2 — 공사장 대난투: 라쿤이 망치로 연타, 개구리는 맞을수록 경직이 줄고(막대) 마지막엔 대쉬로 빠져나감. 누르면 라쿤이 휘두름
-//   캐릭터 · 망치 모델은 게임 코드(cc-models.js)를 그대로 씀
+//   장치 1 — 너구리와 개구리의 술래잡기: 술래(빨간 표시)가 쫓다가 잡으면, 잡힌 쪽이 멀리 밀쳐지며 새 술래가 됨. 술래만 높이 뜀
+//   장치 2 — 공사장 대난투: 너구리가 망치로 연타, 개구리는 맞을수록 경직이 줄고(막대) 마지막엔 대쉬로 빠져나감. 누르면 너구리가 휘두름
+//   캐릭터는 게임에서 내보낸 glb(애니메이션 10종 포함), 망치는 게임 코드(cc-models.js)를 그대로 씀
 import {
   WebGLRenderer, Scene, PerspectiveCamera, HemisphereLight, DirectionalLight, Group, Mesh, MeshBasicMaterial,
-  CircleGeometry, ConeGeometry, BoxGeometry, PlaneGeometry, CanvasTexture, SRGBColorSpace, Vector3, MathUtils, Clock
+  ConeGeometry, BoxGeometry, PlaneGeometry, CanvasTexture, SRGBColorSpace, Vector3, MathUtils, Clock,
+  AnimationMixer, AnimationClip, LoopOnce, MeshToonMaterial, DataTexture, RGBAFormat, NearestFilter
 } from 'three';
-import { makeSurvivor, animChar, mallet } from './cc-models.src.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { mallet } from './cc-models.src.js';
+
+/* 캐릭터: glb를 읽어 게임과 같은 계단식 툰 재질로 바꿈. 외곽선(무광 검정 껍데기)은 그대로 */
+let charsP = null;
+function loadChars() {
+  if (charsP) return charsP;
+  charsP = (async () => {
+    const D = (await import(/* @vite-ignore */ new URL('./cc-glb.js', import.meta.url).href)).default;
+    const ab = b => { const s = atob(b), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer; };
+    const grad = new DataTexture(new Uint8Array([60, 60, 60, 255, 140, 140, 140, 255, 255, 255, 255, 255]), 3, 1, RGBAFormat);
+    grad.minFilter = grad.magFilter = NearestFilter; grad.generateMipmaps = false; grad.needsUpdate = true;
+    const L = new GLTFLoader(), out = {};
+    for (const k of Object.keys(D)) {
+      const g = await L.parseAsync(ab(D[k]), '');
+      g.scene.traverse(o => { if (o.isMesh && o.material && o.material.isMeshStandardMaterial) { const m = o.material; o.material = new MeshToonMaterial({ color: m.color, map: m.map, gradientMap: grad, transparent: m.transparent, alphaTest: m.alphaTest }); } });
+      out[k] = g;
+    }
+    return out;
+  })();
+  return charsP;
+}
+function actor(G, kind) { // 같은 모델을 여러 번 쓰도록 복제 + 애니메이션
+  const g = G[kind], root = g.scene.clone(true), mixer = new AnimationMixer(root), act = {};
+  g.animations.forEach(c => { act[c.name] = mixer.clipAction(c); });
+  ['Jump', 'Swing'].forEach(n => { if (act[n]) { act[n].setLoop(LoopOnce, 1); act[n].clampWhenFinished = true; } });
+  const A = { root, mixer, act, cur: null, arm: root.getObjectByName('armR'),
+    play(n, fade = 0.15, ts = 1) { const a = act[n]; if (!a) return; a.timeScale = ts; if (A.cur === n && !(n === 'Swing' || n === 'Jump')) return;
+      const prev = A.cur && act[A.cur]; a.reset().setEffectiveWeight(1).fadeIn(fade).play(); if (prev && prev !== a) prev.fadeOut(fade); A.cur = n; } };
+  A.play('Idle', 0); return A;
+}
 
 const DESK = '(min-width: 1200px) and (orientation: landscape) and (hover: hover) and (pointer: fine)';
 const REDUCED = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -26,104 +57,98 @@ function blob(r) { // 발밑 그림자
   m.rotation.x = -Math.PI / 2; m.position.y = 0.01; m.renderOrder = -1; return m;
 }
 
-/* 장치 1: 술래잡기 — 타원 트랙 위를 넷이 달림 */
-function makeChase() {
-  const stage = new Group(), RX = 1.55, RZ = 0.78;
-  const kinds = ['raccoon', 'rat', 'crow', 'frog'];
-  const ppl = kinds.map((k, i) => {
-    const m = makeSurvivor(k), holder = new Group(); holder.add(m.root); stage.add(holder);
-    const sh = blob(0.32); stage.add(sh);
-    return { m, holder, sh, th: i * TAU / 4 + 0.3, lane: [0, 0.12, -0.1, 0.06][i], y: 0, vy: 0, push: null, spd: 0 };
+/* 장치 1: 술래잡기 — 타원 트랙 위를 둘이 달림 */
+function makeChase(G) {
+  const stage = new Group(), RX = 1.35, RZ = 0.7;
+  const ppl = ['raccoon', 'frog'].map((k, i) => {
+    const A = actor(G, k), holder = new Group(); holder.add(A.root); stage.add(holder);
+    const sh = blob(0.34); stage.add(sh); A.play('Run', 0);
+    return { A, holder, sh, th: i * Math.PI + 0.4, lane: [0, 0.08][i], y: 0, vy: 0, push: null };
   });
   const mark = new Mesh(new ConeGeometry(0.11, 0.22, 4), new MeshBasicMaterial({ color: 0xe5482a })); mark.rotation.x = Math.PI; stage.add(mark);
-  let it = 0, cool = 0;
+  let it = 0, cool = 1;
   const pos = (th, lane) => new Vector3(Math.cos(th) * (RX + lane), 0, Math.sin(th) * (RZ + lane * 0.6));
   function update(dt, t) {
     cool -= dt;
     ppl.forEach((p, i) => {
       const tag = i === it;
       if (p.push) { // 밀쳐져 날아가는 중
-        p.push.t += dt; p.holder.position.addScaledVector(p.push.v, dt); p.vy -= 14 * dt; p.y = Math.max(0, p.y + p.vy * dt);
-        p.m.root.rotation.z = Math.sin(p.push.t * 18) * 0.25 * (1 - p.push.t);
-        animChar(p.m, dt, 0.5, 'slide', t);
-        if (p.push.t > 0.7) { // 트랙으로 돌아옴
-          const back = pos(p.th, p.lane); p.holder.position.lerp(back, clamp(dt * 6, 0, 1));
-          if (p.push.t > 1.15) { p.push = null; p.m.root.rotation.z = 0; }
-        }
+        p.push.t += dt; p.vy -= 14 * dt; p.y = Math.max(0, p.y + p.vy * dt);
+        if (p.push.t < 0.6) p.holder.position.addScaledVector(p.push.v, dt);
+        else { const back = pos(p.th, p.lane); p.holder.position.x = MathUtils.lerp(p.holder.position.x, back.x, clamp(dt * 5, 0, 1)); p.holder.position.z = MathUtils.lerp(p.holder.position.z, back.z, clamp(dt * 5, 0, 1)); }
+        if (p.push.t > 1.2) { p.push = null; p.A.play('Run'); }
       } else {
-        const w = tag ? 1.22 : 0.95 + Math.sin(t * 1.3 + i * 2) * 0.12; p.spd = w;
+        const w = tag ? 1.25 + Math.sin(t * 0.9) * 0.1 : 0.98 + Math.sin(t * 1.3) * 0.1;
         p.th += w * dt; const q = pos(p.th, p.lane), dir = pos(p.th + 0.05, p.lane).sub(q);
         p.holder.position.set(q.x, 0, q.z); p.holder.rotation.y = Math.atan2(dir.x, dir.z);
-        if (p.y <= 0 && Math.random() < dt * (tag ? 0.9 : 0.35)) p.vy = tag ? 6.2 : 3.6; // 술래만 높이 뜀
-        p.vy -= 14 * dt; p.y = Math.max(0, p.y + p.vy * dt); if (p.y === 0) p.vy = 0;
-        animChar(p.m, dt, 3.2 * w, null, t);
+        if (p.y <= 0 && Math.random() < dt * (tag ? 0.8 : 0.3)) { p.vy = tag ? 5.4 : 3.4; p.A.play('Jump', 0.08); } // 술래만 높이 뜀
+        p.vy -= 14 * dt; p.y = Math.max(0, p.y + p.vy * dt);
+        if (p.y === 0 && p.vy < 0) { p.vy = 0; if (p.A.cur === 'Jump') p.A.play('Run', 0.12); }
+        if (p.A.cur === 'Run') p.A.act.Run.timeScale = 0.75 * w;
       }
-      p.holder.position.y = p.y; p.sh.position.set(p.holder.position.x, 0.01, p.holder.position.z); p.sh.scale.setScalar(1 - Math.min(p.y, 1.2) * 0.4);
+      p.holder.position.y = p.y; p.A.mixer.update(dt);
+      p.sh.position.set(p.holder.position.x, 0.01, p.holder.position.z); p.sh.scale.setScalar(1 - Math.min(p.y, 1.2) * 0.4);
     });
-    // 술래가 바로 앞 사람을 따라잡으면 태그: 잡힌 쪽이 밀쳐지며 새 술래
+    // 술래가 따라잡으면 태그: 잡힌 쪽이 밀쳐지며 새 술래
     const T = ppl[it];
     if (cool <= 0 && !T.push) ppl.forEach((p, i) => {
       if (i === it || p.push) return;
       const gap = ((p.th - T.th) % TAU + TAU) % TAU;
-      if (gap < 0.16) {
+      if (gap < 0.22) {
         const out = p.holder.position.clone().setY(0).normalize();
-        p.push = { t: 0, v: out.multiplyScalar(2.6).add(new Vector3(0, 0, 0)) }; p.vy = 4.5; p.th -= 1.1;
-        it = i; cool = 1.4;
+        p.push = { t: 0, v: out.multiplyScalar(2.4) }; p.vy = 4.8; p.th -= 1.3; p.A.play('Fall', 0.06);
+        it = i; cool = 1.6;
       }
     });
-    const H = ppl[it].holder.position; mark.position.set(H.x, H.y + 1.42 + Math.sin(t * 6) * 0.05, H.z); mark.rotation.y = t * 3;
+    const Hh = ppl[it].holder.position; mark.position.set(Hh.x, Hh.y + 1.55 + Math.sin(t * 6) * 0.05, Hh.z); mark.rotation.y = t * 3;
   }
   return { stage, update, box: { w: (RX + 0.5) * 2, h: 2.4 } };
 }
 
-/* 장치 2: 대난투 — 라쿤 연타, 개구리는 맞을수록 경직이 짧아지다 대쉬로 탈출 */
-function makeBrawl() {
+/* 장치 2: 대난투 — 너구리 연타, 개구리는 맞을수록 경직이 짧아지다 대쉬로 탈출 */
+function makeBrawl(G) {
   const stage = new Group();
-  const A = makeSurvivor('raccoon'), B = makeSurvivor('frog');
+  const A = actor(G, 'raccoon'), B = actor(G, 'frog');
   const a = new Group(), b = new Group(); a.add(A.root); b.add(B.root); stage.add(a, b);
-  const sa = blob(0.34), sb = blob(0.34); stage.add(sa, sb);
-  const w = mallet(A.armR); w.rotation.x = Math.PI / 2; w.position.set(0, -0.25, 0.04);
-  a.position.set(-0.55, 0, 0); a.rotation.y = Math.PI / 2; b.position.set(0.32, 0, 0); b.rotation.y = -Math.PI / 2;
-  // 경직 막대: 최대 경직 대비 남은 경직
+  const sa = blob(0.36), sb = blob(0.36); stage.add(sa, sb);
+  if (A.arm) { const w = mallet(A.arm); w.rotation.x = Math.PI / 2; w.position.set(0, -0.3, 0.04); }
+  a.position.set(-0.66, 0, 0); a.rotation.y = Math.PI / 2; b.position.set(0.44, 0, 0); b.rotation.y = -Math.PI / 2;
+  // 경직 막대: 1타 경직 대비 남은 경직
   const barBg = new Mesh(new PlaneGeometry(0.62, 0.07), new MeshBasicMaterial({ color: 0xe2e2e2 })), bar = new Mesh(new PlaneGeometry(0.62, 0.07), new MeshBasicMaterial({ color: 0x111111 }));
-  const barG = new Group(); barG.rotation.y = Math.PI / 2; barG.position.y = 1.32; b.add(barG); // 개구리가 옆으로 돌아 있어서, 막대는 화면 쪽으로
+  const barG = new Group(); barG.rotation.y = Math.PI / 2; barG.position.y = 1.45; b.add(barG); // 개구리가 옆으로 돌아 있어서, 막대는 화면 쪽으로
   bar.position.z = 0.002; barG.add(barBg, bar); barBg.visible = bar.visible = false;
-  // 타격 파편
   const bits = Array.from({ length: 8 }, () => { const m = new Mesh(new BoxGeometry(0.07, 0.07, 0.07), new MeshBasicMaterial({ color: 0xffd23f })); m.visible = false; stage.add(m); return { m, v: new Vector3(), life: 0 }; });
   const MAXS = 0.75; // 1타 경직(초)
-  let st = { k: 0, next: 0.8, stun: 0, stunMax: MAXS, swing: 0, dash: 0, home: 0.32 }, hitQ = 0;
+  let st = { k: 0, next: 0.9, stun: 0, stunMax: MAXS, swing: 0, dash: 0, home: 0.44, hitAt: 0 }, hitQ = 0;
   function burst(at) { bits.forEach(p => { p.m.visible = true; p.m.position.copy(at); p.v.set(rnd(-1.5, 1.5), rnd(1, 3), rnd(-1, 1)); p.life = 0.45; }); }
-  function hit() {
-    st.swing = 0.22; st.k++;
-    const s = MAXS * Math.max(0, 1 - (st.k - 1) / 5); // 맞을수록 경직 100% → 0%
-    st.stun = st.stunMax = Math.max(s, 0.0001); b.position.x += 0.08;
-    burst(new Vector3(b.position.x - 0.1, 0.75, 0.05));
-  }
   function update(dt, t) {
     st.next -= dt; if (st.swing > 0) st.swing -= dt;
-    if (st.dash > 0) { // 대쉬로 빠져나감 → 잠시 후 제자리로
-      st.dash -= dt; const k = 1 - st.dash / 1.6;
-      b.position.x = k < 0.25 ? Math.min(b.position.x + dt * 5, 0.82) : MathUtils.lerp(b.position.x, st.home, clamp(dt * 3, 0, 1)); // 여백 안에서만
-      animChar(B, dt, k < 0.25 ? 0.5 : 2.4, k < 0.25 ? 'slide' : null, t);
-      if (st.dash <= 0) { st.k = 0; st.next = 1.1; b.position.x = st.home; }
-    } else {
-      const ready = st.next <= 0 || hitQ > 0;
-      if (ready && st.swing <= 0) {
-        if (st.k >= 5) { st.dash = 1.6; st.stun = 0; barBg.visible = bar.visible = false; } // 경직 0% → 대쉬 탈출
-        else { hit(); hitQ = Math.max(0, hitQ - 1); st.next = 0.55; }
-      }
-      st.stun = Math.max(0, st.stun - dt);
-      const stunned = st.stun > 0; barBg.visible = bar.visible = st.k > 0;
-      const r = st.k ? st.stunMax / MAXS : 0; bar.scale.x = Math.max(r * (stunned ? st.stun / st.stunMax : 1), 0.001); bar.position.x = -0.31 * (1 - bar.scale.x);
-      B.root.rotation.z = stunned ? Math.sin(t * 30) * 0.06 + 0.18 : MathUtils.lerp(B.root.rotation.z, 0, clamp(dt * 10, 0, 1));
-      b.position.x = MathUtils.lerp(b.position.x, st.home, clamp(dt * 2.5, 0, 1));
-      animChar(B, dt, 0.3, stunned ? 'wipe' : null, t);
+    if (st.hitAt > 0 && (st.hitAt -= dt) <= 0) { // 휘두르는 동작 중간에 맞음
+      const s = MAXS * Math.max(0, 1 - (st.k - 1) / 5); st.stun = st.stunMax = Math.max(s, 0.0001); b.position.x += 0.09;
+      burst(new Vector3(b.position.x - 0.12, 0.8, 0.05)); B.play('Stunned', 0.05);
     }
-    animChar(A, dt, 0.3, st.swing > 0 ? 'lunge' : null, t);
+    if (st.dash > 0) { // 대쉬로 빠져나감 → 잠시 후 걸어서 제자리로
+      st.dash -= dt; const k = 1 - st.dash / 1.8;
+      if (k < 0.3) { b.rotation.y = Math.PI / 2; b.position.x = Math.min(b.position.x + dt * 4.5, 0.82); B.play('Slide', 0.06); } // 돌아서 미끄러지듯 빠져나감 (여백 안에서만)
+      else { b.rotation.y = -Math.PI / 2; b.position.x = MathUtils.lerp(b.position.x, st.home, clamp(dt * 2.2, 0, 1)); B.play('Walk', 0.15); }
+      if (st.dash <= 0) { st.k = 0; st.next = 1.1; b.position.x = st.home; B.play('Idle', 0.2); }
+    } else {
+      if ((st.next <= 0 || hitQ > 0) && st.swing <= 0 && st.hitAt <= 0) {
+        if (st.k >= 5) { st.dash = 1.8; st.stun = 0; barBg.visible = bar.visible = false; } // 경직 0% → 대쉬 탈출
+        else { st.k++; st.swing = 0.42; st.hitAt = 0.17; A.play('Swing', 0.05); hitQ = Math.max(0, hitQ - 1); st.next = 0.62; }
+      }
+      const was = st.stun > 0; st.stun = Math.max(0, st.stun - dt); const stunned = st.stun > 0;
+      if (was && !stunned) B.play('Idle', 0.12);
+      barBg.visible = bar.visible = st.k > 0 && st.dash <= 0;
+      const r = st.k ? st.stunMax / MAXS : 0; bar.scale.x = Math.max(r * (stunned ? st.stun / st.stunMax : 1), 0.001); bar.position.x = -0.31 * (1 - bar.scale.x);
+      b.position.x = MathUtils.lerp(b.position.x, st.home, clamp(dt * 2.5, 0, 1));
+    }
+    if (st.swing <= 0 && A.cur === 'Swing') A.play('Idle', 0.15);
+    A.mixer.update(dt); B.mixer.update(dt);
     bits.forEach(p => { if (p.life <= 0) return; p.life -= dt; p.v.y -= 9 * dt; p.m.position.addScaledVector(p.v, dt); p.m.rotation.x += dt * 9; p.m.visible = p.life > 0; });
     sa.position.set(a.position.x, 0.01, 0); sb.position.set(b.position.x, 0.01, 0);
   }
-  return { stage, update, swing: () => { hitQ = Math.min(hitQ + 1, 2); }, box: { w: 2.0, h: 1.8 } };
+  return { stage, update, swing: () => { hitQ = Math.min(hitQ + 1, 2); }, box: { w: 2.3, h: 1.8 } };
 }
 
 export async function mountSite(view) {
@@ -146,9 +171,10 @@ export async function mountSite(view) {
   const px = (x, y, z = 0) => { const k = (camZ - z) / camZ; return new Vector3((x - W / 2) * k, (H / 2 - y) * k, z); };
   const colX = st => { const L = col.getBoundingClientRect(), tx = st.getBoundingClientRect().left, x0 = Math.max(16, L.left - 90), x1 = Math.min(tx - 28, L.right + 20); return { w: x1 - x0, cx: (x0 + x1) / 2 }; };
 
+  const G = await loadChars();
   const S = [
-    Object.assign(makeChase(), { tilt: 0.5, at: 250, wmax: 290, s: -1 }),
-    Object.assign(makeBrawl(), { tilt: 0.22, yaw: -0.45, at: 230, wmax: 230, s: -1, delay: 0.1 }),
+    Object.assign(makeChase(G), { tilt: 0.5, at: 290, wmax: 290, s: -1 }),
+    Object.assign(makeBrawl(G), { tilt: 0.22, yaw: -0.45, at: 230, wmax: 230, s: -1, delay: 0.1 }),
   ];
   S.forEach(o => { o.root = new Group(); o.root.add(o.stage); o.root.visible = false; scene.add(o.root); });
   let t = 0, brawlRect = null;
