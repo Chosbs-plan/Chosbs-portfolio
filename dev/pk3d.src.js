@@ -396,39 +396,48 @@ export async function mountDesktop(view) {
     const p = px(cx, (yTop + yBot) / 2 + wob.dy, wob.z || 0);
     o.position.set(p.x - B.c.x * sc * wob.e, p.y - B.c.y * sc * wob.e, p.z);
   }
-  let s1k = 0, s2k = 0, t = 0, gunRect = null;
+  let s2k = 0, t = 0, gunRect = null;
   const colX = st => { // 왼쪽 여백 전체: 화면 왼쪽 끝 ~ 본문 시작 전
     const L = col.getBoundingClientRect(), tx = st.getBoundingClientRect().left, x0 = Math.max(16, L.left - 90), x1 = Math.min(tx - 28, L.right + 20);
     return { w: x1 - x0, cx: (x0 + x1) / 2 };
   };
 
-  function placeTread(rect, k) { // 장치 1 왼쪽 여백: '매력을 만든 장치' 제목 아래
-    const { w, cx } = colX(stories[0]);
-    const top = rect.top + (col.firstElementChild ? 56 : 0);
-    const y0 = Math.max(top, 84), y1 = Math.min(rect.bottom, H - 24), mid = Math.max((y0 + y1) / 2 + 20, y0 + 120);
-    const e0 = clamp((y1 - y0 - 260) / 140, 0, 1) * k, e = 1 - Math.pow(1 - e0, 3);
-    const hop = Math.abs(Math.sin(t * 3.2)) * 3; // 살짝 통통
-    fitBand(treadG, TB, cx, mid - 105, mid + 105, Math.min(w * 0.8, 270), { e: Math.max(e, 0.001), dy: (1 - e) * 60 - hop, z: -40 });
-    treadG.rotation.z = Math.sin(t * 1.6) * 0.03;
-    treadG.visible = e > 0.01;
+  /* 배치: 페이지에 붙어서 글과 함께 스크롤됨. 자리가 화면에 들어오면 하나씩 튀어나옴 */
+  const spr = x => x <= 0 ? 0 : 1 - Math.exp(-7 * x) * Math.cos(10 * x); // 살짝 넘쳤다 돌아오는 스프링
+  const eo = x => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+  const anim = { tread: { s: -1, delay: 0 }, drone: { s: -1, delay: 0.05 }, gun: { s: -1, delay: 0.3 } };
+  function cue(a, y) { // y: 그 물체 자리(화면 px)
+    if (a.s < 0 && y < H * 0.86 && y > 90) a.s = t + a.delay;      // 들어오면 시작
+    else if (a.s >= 0 && (y > H + 260 || y < -420)) a.s = -1;      // 완전히 벗어나면 다음에 다시
+    return a.s < 0 ? 0 : Math.max(0, t - a.s);
   }
-  function placeItems(rect, k) {
+  function placeTread(r) {
+    const { w, cx } = colX(stories[0]), y = r.top + 300, tau = cue(anim.tread, y);
+    const s = Math.max(spr(tau * 0.9), 0), drop = (1 - eo(tau / 0.45)) * -70;
+    const hop = Math.abs(Math.sin(t * 3.2)) * 3;
+    fitBand(treadG, TB, cx - w * 0.06, y - 100, y + 100, Math.min(w * 0.78, 260), { e: Math.max(s, 0.001), dy: drop - hop, z: -40 });
+    treadG.rotation.set(0.42, -0.12 + Math.sin(t * 0.6) * 0.05, -0.05 + Math.sin(t * 1.6) * 0.025);
+    treadG.visible = s > 0.01; return s > 0.9;
+  }
+  function placeItems(r) {
     const { w, cx } = colX(stories[1]);
-    const y0 = Math.max(rect.top, 84), y1 = Math.min(rect.bottom, H - 24), mid = Math.max((y0 + y1) / 2 + 20, y0 + 200);
-    const e0 = clamp((y1 - y0 - 380) / 160, 0, 1) * k, e = 1 - Math.pow(1 - e0, 3);
-    const ee = Math.max(e, 0.001), gap = 18;
-    fitBand(droneG, DB, cx - (1 - e) * 120, mid - 200, mid - gap, Math.min(w * 0.7, 250), { e: ee, dy: Math.sin(t * 2.4) * 8 - (1 - e) * 80 });
-    droneG.rotation.set(0.32 + Math.sin(t * 1.3) * 0.04, -0.5 + Math.sin(t * 0.5) * 0.2, Math.sin(t * 1.7) * 0.05);
-    fitBand(R.hold, RB, cx, mid + 20, mid + 130, Math.min(w * 0.5, 165), { e: ee, dy: Math.sin(t * 2 + 1) * 5, z: 40 });
-    R.hold.rotation.set(0.12, -0.35 + Math.sin(t * 0.7) * 0.1, 0.04);
-    items.forEach(o => o.visible = e > 0.01);
-    if (e > 0.5) { // 리볼버 클릭 영역 (화면 px)
-      const b = new Box3().setFromObject(R.hold); let l = 1e9, r = -1e9, tp = 1e9, bt = -1e9;
+    // 드론: 왼쪽 위에서 비스듬히 날아 들어옴
+    const yd = r.top + 190, td = cue(anim.drone, yd), sd = Math.max(spr(td * 0.85), 0), fd = 1 - eo(td / 0.7);
+    fitBand(droneG, DB, cx - w * 0.16 - fd * 220, yd - 95, yd + 95, Math.min(w * 0.66, 235), { e: Math.max(sd, 0.001), dy: Math.sin(t * 2.4) * 8 - fd * 60 });
+    droneG.rotation.set(0.32 + Math.sin(t * 1.3) * 0.04, -0.55 + Math.sin(t * 0.5) * 0.2, -0.1 + fd * -0.45 + Math.sin(t * 1.7) * 0.05);
+    droneG.visible = sd > 0.01;
+    // 리볼버: 오른쪽 아래, 본문 쪽을 겨누며 돌면서 등장
+    const yg = r.top + 400, tg = cue(anim.gun, yg), sg = Math.max(spr(tg), 0), fg = 1 - eo(tg / 0.6);
+    fitBand(R.hold, RB, cx + w * 0.2, yg - 55, yg + 55, Math.min(w * 0.5, 165), { e: Math.max(sg, 0.001), dy: Math.sin(t * 2 + 1) * 5, z: 40 });
+    R.hold.rotation.set(0.12, -0.35 + Math.sin(t * 0.7) * 0.1 + fg * TAU, 0.16 + Math.sin(t * 1.1) * 0.03);
+    R.hold.visible = sg > 0.01;
+    if (sg > 0.8 && R.hold.visible) { // 리볼버 클릭 영역 (화면 px)
+      const b = new Box3().setFromObject(R.hold); let l = 1e9, rr = -1e9, tp = 1e9, bt = -1e9;
       for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) {
         const q = new Vector3(x, y, z).project(camera), sx = (q.x * 0.5 + 0.5) * W, sy = (-q.y * 0.5 + 0.5) * H;
-        l = Math.min(l, sx); r = Math.max(r, sx); tp = Math.min(tp, sy); bt = Math.max(bt, sy);
+        l = Math.min(l, sx); rr = Math.max(rr, sx); tp = Math.min(tp, sy); bt = Math.max(bt, sy);
       }
-      gunRect = { l: l - 12, r: r + 12, t: tp - 12, b: bt + 12 };
+      gunRect = { l: l - 12, r: rr + 12, t: Math.max(tp - 12, 64), b: bt + 12 };
     } else gunRect = null;
   }
   function beltTick(dt) {
@@ -472,20 +481,17 @@ export async function mountDesktop(view) {
     const dt = Math.min(clock.getDelta(), 1 / 20) * (window.__pk3dTS || 1); t += dt;
     const ok = mq.matches && !view.hidden;
     const v1 = vis(stories[0]), v2 = vis(stories[1]);
-    const in1 = ok && v1.a > 300;
-    s1k = clamp(s1k + (in1 ? dt : -dt) * 2.2, 0, 1);
-    if (s1k > 0) { placeTread(v1.r, s1k); beltTick(dt); deb2.update(dt); }
-    else treadG.visible = false;
-    const in2 = ok && v2.a > 360;
-    s2k = clamp(s2k + (in2 ? dt : -dt) * 2.2, 0, 1);
-    if (s2k > 0) {
-      placeItems(v2.r, s2k);
+    if (ok && v1.a > 0) { if (placeTread(v1.r)) beltTick(dt); deb2.update(dt); }
+    else { treadG.visible = false; anim.tread.s = -1; }
+    s2k = ok && v2.a > 0 ? 1 : 0;
+    if (s2k) {
+      placeItems(v2.r);
       D.mixer.update(dt); D.spins.forEach(s => s.pivot.rotation.y += dt * 42 * s.dir);
       D.leds.forEach((l, i) => l.visible = Math.sin(t * 6 + i * 1.7) > -0.3);
       R.update(dt);
-    } else { items.forEach(o => o.visible = false); gunRect = null; }
+    } else { items.forEach(o => o.visible = false); gunRect = null; anim.drone.s = anim.gun.s = -1; }
     renderer.render(scene, camera);
-    if (s1k === 0 && s2k === 0 && v1.a === 0 && v2.a === 0) stop();
+    if (!ok || (v1.a === 0 && v2.a === 0 && deb2.count === 0)) stop();
   }
   function start() { if (running || !mq.matches || view.hidden || REDUCED()) return; running = true; canvas.style.display = ''; clock.start(); frame(); }
   function stop() { if (!running) return; running = false; cancelAnimationFrame(raf); clock.stop(); renderer.clear(); canvas.style.display = 'none'; document.documentElement.classList.remove('pk3d-aim'); }
