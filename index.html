@@ -444,6 +444,52 @@ html.fx .rv.in{opacity:1;transform:none}
 .next span{font-size:15px;color:var(--sub)}
 .next b{display:block;font-size:clamp(30px,4vw,44px);font-weight:700;letter-spacing:-.03em;margin-top:8px}
 .next:hover b{color:var(--acc)}
+/* 삼삼결투: 여백의 도트 캐릭터 (데스크톱 가로화면만) */
+#v-duel .story{position:relative}
+.gut{display:none;position:absolute;top:0;bottom:0;right:calc(100% + 36px);width:300px;pointer-events:none}
+@media (min-width:1200px) and (orientation:landscape) and (hover:hover) and (pointer:fine){.gut{display:block}}
+.dot{position:absolute;pointer-events:auto;width:calc(32px*var(--k));aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;opacity:0;transform:translateY(18px) scale(.5);transform-origin:50% 100%}
+.dot::before{content:"";position:absolute;left:22%;right:22%;bottom:1%;height:7%;border-radius:50%;background:#0000001a}
+.dot i{position:relative;display:block;width:100%;height:100%;background-size:700% 100%;background-repeat:no-repeat;image-rendering:pixelated;background-position:calc(var(--f,0)*100%/6) 0}
+.dot.fl i{transform:scaleX(-1)}
+.dot.in{animation:dotin .6s cubic-bezier(.3,1.7,.5,1) var(--d) forwards}
+.dot.in i{animation:t1idle .9s steps(1) calc(var(--d)*-3) infinite}
+.dot.act i{animation:none}
+.dot.hurt i{animation:t1hurt .4s}
+.dot::after{content:attr(data-n);position:absolute;left:50%;top:100%;transform:translate(-50%,4px);font-size:12.5px;color:var(--sub);white-space:nowrap;opacity:0;transition:opacity .15s}
+.dot:hover::after,.dot:focus-visible::after{opacity:1}
+.dot.dive i{transition:transform .35s ease-in,clip-path .35s ease-in}
+.dot.under i{clip-path:inset(0 0 100% 0);transform:translateY(60%)}
+@keyframes dotin{0%{opacity:0;transform:translateY(18px) scale(.5)}100%{opacity:1;transform:none}}
+/* 삼삼결투: 한 턴 직접 해보기 */
+.dz1{max-width:560px}
+.dz1b{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,40px)}
+.dz1h{font-size:14px;color:var(--sub);margin-bottom:10px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.dz1h b{color:var(--ink);font-weight:700}
+.dz1h .hp{margin-left:auto;color:var(--acc);letter-spacing:2px;font-size:15px}
+.dz1g{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;aspect-ratio:1;max-width:240px}
+.dz1g .c{border:1.5px solid var(--ink);border-radius:3px;background:#fff;padding:0;cursor:default;transition:background .15s,border-color .15s}
+.dz1g .c.can{cursor:pointer;background:repeating-linear-gradient(45deg,#fff 0 4px,#e6e6e6 4px 6px)}
+.dz1g .c.can:hover,.dz1g .c.tg:hover{border-width:2.5px}
+.dz1g .c.pick{background:repeating-linear-gradient(45deg,#fff 0 4px,#9a9a9a 4px 6px);border-width:2.5px}
+.dz1g .c.tg{cursor:pointer}
+.dz1g .c.at{background:var(--acc);border-color:var(--acc)}
+.dz1g .c.eat{background:#fff;border-color:var(--acc);border-width:3px;border-style:dashed}
+.dz1g .c.boom{animation:dz1boom .45s ease-out}
+@keyframes dz1boom{0%{background:var(--acc)}100%{background:#fff}}
+.dz1g .sp{position:absolute;pointer-events:none;width:calc((100% - 12px)/3);aspect-ratio:1;left:calc((100% - 12px)/3*var(--c) + 6px*var(--c));top:calc((100% - 12px)/3*var(--r) + 6px*var(--r));transition:left .35s cubic-bezier(.3,1.3,.5,1),top .35s cubic-bezier(.3,1.3,.5,1);display:grid;place-items:end center}
+.dz1g .sp i{display:block;width:96%;aspect-ratio:1;background-size:700% 100%;background-repeat:no-repeat;background-position:calc(var(--f,0)*100%/6) 0;image-rendering:pixelated;margin-bottom:4%}
+.dz1g .sp.idle i{animation:dz1idle .9s steps(1) infinite}
+@keyframes dz1idle{0%{background-position-x:0}50%{background-position-x:calc(100%/6)}}
+.dz1g .sp.op i{transform:scaleX(-1)}
+.dz1g .sp.hurt{animation:dz1hurt .4s}
+@keyframes dz1hurt{0%,100%{translate:0}20%{translate:-5px}40%{translate:5px}60%{translate:-3px}80%{translate:3px}}
+.dz1bar{display:flex;align-items:center;gap:16px;margin-top:20px;min-height:44px}
+.dz1m{flex:1;font-size:15px;line-height:1.5}
+.dz1m b{color:var(--acc)}
+.dz1go{font:inherit;font-size:15px;font-weight:700;padding:10px 22px;border:1.5px solid var(--ink);border-radius:999px;background:var(--ink);color:#fff;cursor:pointer;white-space:nowrap}
+.dz1go:disabled{background:#fff;color:#aaa;border-color:#ccc;cursor:default}
+@media(max-width:600px){.dz1bar{flex-wrap:wrap}.dz1go{width:100%}}
 .mini{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:4px;width:min(100%,168px);aspect-ratio:1}
 .mini i{border:1.5px solid var(--ink);border-radius:2px;padding:0;margin:0;aspect-ratio:1}
 .mini .me{background:var(--ink)}
@@ -474,6 +520,7 @@ html.fx .rv.in{opacity:1;transform:none}
 .shot{border-radius:6px;overflow:hidden;background:var(--soft)}
 .shot img{display:block;width:100%;height:auto}
 .pk3d-layer{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9}
+html.cc-poke,html.cc-poke *{cursor:pointer!important}
 html.pk3d-aim,html.pk3d-aim *{cursor:crosshair!important}
 .rvbtn{display:none;margin-top:24px;font:inherit;font-size:15px;font-weight:600;color:#fff;background:var(--ink);border:0;border-radius:999px;padding:12px 22px}
 @media(hover:none) and (pointer:coarse){.rvbtn{display:inline-block}}
@@ -921,15 +968,18 @@ html.pk3d-aim,html.pk3d-aim *{cursor:crosshair!important}
   </div></section>
 
   <section class="sec"><h2>한 턴의 수 싸움</h2><div>
-    <div class="duo">
-      <div><div class="mini"><i></i><i></i><i class="mv"></i><i></i><i class="me"></i><i></i><i></i><i></i><i></i></div><p>나: 가운데에서 오른쪽 위로 이동</p></div>
-      <div><div class="mini"><i></i><i></i><i class="at"></i><i></i><i></i><i></i><i class="me"></i><i></i><i></i></div><p>상대 칸: 상대가 갈 것 같은 곳을 공격</p></div>
+    <div class="dz1" aria-label="한 턴 직접 해보기">
+      <div class="dz1b">
+        <div class="dz1s"><p class="dz1h"><b>나</b> 마법사 <span class="hp" data-hp="me">♥♥♥</span></p><div class="dz1g" data-side="me"><button type="button" class="c" data-i="0" aria-label="1행 1열"></button><button type="button" class="c" data-i="1" aria-label="1행 2열"></button><button type="button" class="c" data-i="2" aria-label="1행 3열"></button><button type="button" class="c" data-i="3" aria-label="2행 1열"></button><button type="button" class="c" data-i="4" aria-label="2행 2열"></button><button type="button" class="c" data-i="5" aria-label="2행 3열"></button><button type="button" class="c" data-i="6" aria-label="3행 1열"></button><button type="button" class="c" data-i="7" aria-label="3행 2열"></button><button type="button" class="c" data-i="8" aria-label="3행 3열"></button><span class="sp me" style="--c:1;--r:1"><i style="background-image:url(img/duel/mage.png)"></i></span></div></div>
+        <div class="dz1s"><p class="dz1h"><b>상대</b> 사무라이 <span class="hp" data-hp="op">♥♥♥</span></p><div class="dz1g" data-side="op"><button type="button" class="c" data-i="0" aria-label="1행 1열"></button><button type="button" class="c" data-i="1" aria-label="1행 2열"></button><button type="button" class="c" data-i="2" aria-label="1행 3열"></button><button type="button" class="c" data-i="3" aria-label="2행 1열"></button><button type="button" class="c" data-i="4" aria-label="2행 2열"></button><button type="button" class="c" data-i="5" aria-label="2행 3열"></button><button type="button" class="c" data-i="6" aria-label="3행 1열"></button><button type="button" class="c" data-i="7" aria-label="3행 2열"></button><button type="button" class="c" data-i="8" aria-label="3행 3열"></button><span class="sp op" style="--c:1;--r:1"><i style="background-image:url(img/duel/samurai.png)"></i></span></div></div>
+      </div>
+      <div class="dz1bar"><p class="dz1m" aria-live="polite">① 내 판에서 이동할 칸을 고르세요. 상하좌우 한 칸, 또는 제자리입니다.</p><button type="button" class="dz1go" disabled>공개</button></div>
     </div>
-    <p class="fcap">두 사람이 동시에 몰래 정하고 한꺼번에 공개합니다. 상대의 현재 위치(검정)가 아니라 다음 위치를 읽어야 맞습니다(주홍).</p>
+    <p class="fcap">직접 한 턴을 해 보세요. 두 사람이 동시에 몰래 정하고 한꺼번에 공개합니다. 상대가 지금 선 칸이 아니라 이번 턴에 설 칸을 때려야 맞습니다. 실제 게임은 카드가 이동과 공격 범위를 정하고, 여기서는 한 칸 이동과 한 칸 공격으로 줄였습니다.</p>
   </div></section>
 
   <section class="sec"><h2>매력을 만든 장치</h2><div>
-    <div class="story">
+    <div class="story"><div class="gut" aria-hidden="true" data-duo><button type="button" class="dot" data-c="samurai" data-n="사무라이" aria-label="사무라이" style="left:20px;top:150px;--k:3.2;--d:0s"><i style="background-image:url(img/duel/samurai.png)"></i></button><button type="button" class="dot fl" data-c="mage" data-n="마법사" aria-label="마법사" style="left:165px;top:250px;--k:3.2;--d:0.15s"><i style="background-image:url(img/duel/mage.png)"></i></button></div>
       <p class="n">장치 1</p>
       <h3>상대의 마음을 읽게 만드는 한 턴</h3>
       <p class="intent"><b>노린 것</b> — 친구와 마주 앉아 "너 거기 갈 거지?"를 주고받는 긴장입니다. 운이 아니라 읽기로 이기는 게임입니다.</p>
@@ -950,7 +1000,7 @@ html.pk3d-aim,html.pk3d-aim *{cursor:crosshair!important}
       </div>
       <p class="lesson">게임의 핵심 재미가 규칙 안에만 있으면 플레이어는 느끼지 못합니다. 가장 중요한 순간은 화면이 한 번 더 말해 줘야 합니다.</p>
     </div>
-    <div class="story">
+    <div class="story"><div class="gut" aria-hidden="true"><button type="button" class="dot" data-c="merfolk" data-n="삼지창 어인 · 누르면 잠수" aria-label="삼지창 어인 · 누르면 잠수" style="left:70px;top:120px;--k:3.6;--d:0s"><i style="background-image:url(img/duel/merfolk.png)"></i></button><button type="button" class="dot" data-c="chicken" data-n="닭" aria-label="닭" style="left:8px;top:330px;--k:2.6;--d:0.12s"><i style="background-image:url(img/duel/chicken.png)"></i></button><button type="button" class="dot fl" data-c="onmyoji" data-n="음양사" aria-label="음양사" style="left:178px;top:300px;--k:2.8;--d:0.22s"><i style="background-image:url(img/duel/onmyoji.png)"></i></button><button type="button" class="dot" data-c="scarecrow" data-n="허수아비" aria-label="허수아비" style="left:40px;top:500px;--k:2.9;--d:0.08s"><i style="background-image:url(img/duel/scarecrow.png)"></i></button><button type="button" class="dot fl" data-c="gambler" data-n="도박사" aria-label="도박사" style="left:190px;top:560px;--k:2.6;--d:0.18s"><i style="background-image:url(img/duel/gambler.png)"></i></button></div>
       <p class="n">장치 2</p>
       <h3>직업마다 다른 수 싸움</h3>
       <p class="intent"><b>노린 것</b> — 상대 직업을 보는 순간 "이번 판은 다르게 읽어야 한다"는 감각입니다. 30종이 숫자만 다른 캐릭터가 아니라 각자 다른 규칙이 되게 하는 것입니다.</p>
@@ -1856,7 +1906,7 @@ html.gm #ga{display:block}
   /* ---------- card window ---------- */
   const win = g('.win'), wb = g('.wb');
   let wi = -1, pages = null, pi = 0;
-  const cloneNodes = nodes => { const f = document.createElement('div'); nodes.forEach(n => { const c = n.cloneNode(true); f.appendChild(c); }); $$('[id]', f).forEach(e => e.removeAttribute('id')); $$('.rvbtn', f).forEach(e => e.remove()); $$('.rv', f).forEach(e => e.classList.remove('rv')); $$('.hl,.lesson,.num,li.key,h3,.flow .on', f).forEach(e => e.classList.add('in')); $$('.tw,.tc', f).forEach(e => e.replaceWith(document.createTextNode(e.textContent))); $$('.yt', f).forEach(y => { try { window.bindYt && window.bindYt(y); } catch (e) {} }); $$('video', f).forEach(v => { v.removeAttribute('preload'); }); return f; };
+  const cloneNodes = nodes => { const f = document.createElement('div'); nodes.forEach(n => { const c = n.cloneNode(true); f.appendChild(c); }); $$('[id]', f).forEach(e => e.removeAttribute('id')); $$('.rvbtn,.gut', f).forEach(e => e.remove()); $$('.rv', f).forEach(e => e.classList.remove('rv')); $$('.hl,.lesson,.num,li.key,h3,.flow .on', f).forEach(e => e.classList.add('in')); $$('.tw,.tc', f).forEach(e => e.replaceWith(document.createTextNode(e.textContent))); $$('.yt', f).forEach(y => { try { window.bindYt && window.bindYt(y); } catch (e) {} }); $$('video', f).forEach(v => { v.removeAttribute('preload'); }); return f; };
   const markRead = i => { const key = cur.key + ':' + i; if (st.read[key]) return; st.read[key] = 1; save(); const b = hand[i]; if (b) { b.classList.add('rd'); b.querySelector('.hf').textContent = '펼친 카드 ✓'; } xp(10, b); const c = cur.cards[i]; if (c.t === 'quest') setTimeout(() => xp(10, b), 300); if (prog()) stageClear(); };
   const stageClear = () => {
     const k = cur.key;
@@ -1977,6 +2027,69 @@ addEventListener('hashchange',close);})();
 const chk=()=>{if(v&&!v.hidden&&matchMedia(DESK).matches)mod().then(m=>m.mountDesktop(v)).catch(e=>console.warn(e))};
 chk();addEventListener('hashchange',()=>setTimeout(chk,60));matchMedia(DESK).addEventListener('change',chk);
 document.querySelectorAll('.rvbtn').forEach(b=>b.addEventListener('click',()=>mod().then(m=>m.openRevolver()).catch(e=>console.warn(e))));}
+{const DESK='(min-width: 1200px) and (orientation: landscape) and (hover: hover) and (pointer: fine)',v=document.getElementById('v-site');let P=null;const mod=()=>P||(P=import('./js/cc3d.js'));
+const chk=()=>{if(v&&!v.hidden&&matchMedia(DESK).matches)mod().then(m=>m.mountSite(v)).catch(e=>console.warn(e))};
+chk();addEventListener('hashchange',()=>setTimeout(chk,60));matchMedia(DESK).addEventListener('change',chk);}
+</script>
+<script>
+/* 삼삼결투: 한 턴 직접 해보기 — 나(마법사)와 봇(사무라이)이 동시에 이동·공격 칸을 정하고 한꺼번에 공개 */
+{const ST=new WeakMap(),wait=ms=>new Promise(r=>setTimeout(r,ms)),rnd=a=>a[Math.random()*a.length|0];
+const nb=p=>{const o=[p];if(p>2)o.push(p-3);if(p<6)o.push(p+3);if(p%3)o.push(p-1);if(p%3<2)o.push(p+1);return o};
+const MSG={mv:'① 내 판에서 이동할 칸을 고르세요. 상하좌우 한 칸, 또는 제자리입니다.',at:'② 상대 판에서 공격할 칸을 고르세요. 상대가 <b>이번 턴에 설 칸</b>을 노려야 맞습니다.',go:'준비됐습니다. 공개를 누르면 상대 계획도 함께 드러납니다.'};
+function st(el){let S=ST.get(el);if(S)return S;
+  const g=side=>el.querySelector(`.dz1g[data-side="${side}"]`);
+  S={el,me:{pos:4,hp:3,g:g('me'),sp:g('me').querySelector('.sp')},op:{pos:4,hp:3,g:g('op'),sp:g('op').querySelector('.sp')},mv:null,at:null,busy:false,over:false,
+     m:el.querySelector('.dz1m'),b:el.querySelector('.dz1go')};
+  ST.set(el,S);frame(S.me,null);frame(S.op,null);draw(S);return S}
+function place(P){P.sp.style.setProperty('--c',P.pos%3);P.sp.style.setProperty('--r',P.pos/3|0)}
+function frame(P,f){if(f==null){P.sp.classList.add('idle');P.sp.querySelector('i').style.removeProperty('--f')}else{P.sp.classList.remove('idle');P.sp.querySelector('i').style.setProperty('--f',f)}}
+function hp(S){for(const k of['me','op'])S.el.querySelector(`[data-hp="${k}"]`).textContent='♥'.repeat(Math.max(S[k].hp,0))+'♡'.repeat(3-Math.max(S[k].hp,0))}
+function draw(S){const busy=S.busy||S.over;
+  S.me.g.querySelectorAll('.c').forEach((c,i)=>{c.className='c';if(!busy&&nb(S.me.pos).includes(i))c.classList.add('can');if(S.mv===i)c.classList.add('pick')});
+  S.op.g.querySelectorAll('.c').forEach((c,i)=>{c.className='c';if(!busy&&S.mv!=null)c.classList.add('tg');if(S.at===i)c.classList.add('at')});
+  place(S.me);place(S.op);hp(S);
+  if(!busy){S.m.innerHTML=S.mv==null?MSG.mv:S.at==null?MSG.at:MSG.go;S.b.disabled=S.mv==null||S.at==null;S.b.textContent='공개'}}
+async function hit(S,A,T,cell){ // A가 T의 cell을 공격
+  frame(A,2);await wait(170);frame(A,3);
+  const c=T.g.querySelectorAll('.c')[cell];c.classList.remove('boom');void c.offsetWidth;c.classList.add('boom');
+  const ok=T.pos===cell;if(ok){T.hp--;frame(T,4);T.sp.classList.remove('hurt');void T.sp.offsetWidth;T.sp.classList.add('hurt');hp(S)}
+  await wait(380);frame(A,null);if(ok)frame(T,null);return ok}
+async function reveal(S){if(S.busy)return;
+  if(S.over){S.me.pos=S.op.pos=4;S.me.hp=S.op.hp=3;S.over=false;S.mv=S.at=null;frame(S.me,null);frame(S.op,null);draw(S);return}
+  S.busy=true;S.b.disabled=true;
+  const emv=rnd(nb(S.op.pos)),eat=rnd(nb(S.me.pos)); // 봇: 이동은 아무 데나, 공격은 내가 갈 수 있는 칸 중 하나를 읽음
+  draw(S);S.op.g.querySelectorAll('.c')[S.at].classList.add('at');S.me.g.querySelectorAll('.c')[eat].classList.add('eat');S.op.g.querySelectorAll('.c')[emv].classList.add('pick');S.me.g.querySelectorAll('.c')[S.mv].classList.add('pick');
+  S.m.innerHTML='공개! 상대도 같은 순간에 정했습니다. 빗금은 이동, 주홍은 공격입니다.';await wait(1100);
+  S.me.pos=S.mv;S.op.pos=emv;place(S.me);place(S.op);await wait(420);
+  const a=await hit(S,S.me,S.op,S.at),b=await hit(S,S.op,S.me,eat);
+  S.m.innerHTML=(a?'<b>명중!</b> 상대가 그 칸으로 왔습니다. ':'빗나감. 상대는 다른 칸으로 갔습니다. ')+(b?'나도 <b>맞았습니다</b>. 읽혔네요.':'상대 공격은 피했습니다.');
+  await wait(1500);S.mv=S.at=null;S.busy=false;
+  if(S.me.hp<=0||S.op.hp<=0){S.over=true;draw(S);S.m.innerHTML=S.me.hp<=0&&S.op.hp<=0?'무승부입니다.':S.op.hp<=0?'<b>이겼습니다.</b> 상대의 다음 칸을 읽었습니다.':'졌습니다. 이번엔 상대가 더 잘 읽었습니다.';S.b.disabled=false;S.b.textContent='다시 하기'}
+  else draw(S)}
+document.addEventListener('click',e=>{const el=e.target.closest('.dz1');if(!el)return;const S=st(el);
+  if(e.target.closest('.dz1go')){reveal(S);return}
+  const c=e.target.closest('.c');if(!c||S.busy||S.over)return;const i=+c.dataset.i,side=c.parentElement.dataset.side;
+  if(side==='me'&&nb(S.me.pos).includes(i)){S.mv=i;draw(S)}else if(side==='op'&&S.mv!=null){S.at=i;draw(S)}});
+const boot=()=>document.querySelectorAll('.dz1').forEach(st);document.readyState==='loading'?addEventListener('DOMContentLoaded',boot):boot();}
+</script>
+<script>
+/* 삼삼결투: 여백 도트 — 화면에 들어오면 하나씩 튀어나오고, 누르면 공격. 어인은 누르면 잠수했다 솟구침 */
+{const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const F=(d,f)=>{const i=d.querySelector('i');if(f==null){d.classList.remove('act');i.style.removeProperty('--f')}else{d.classList.add('act');i.style.setProperty('--f',f)}};
+async function atk(d,t){if(d.busy)return;d.busy=1;F(d,2);await wait(170);F(d,3);
+  if(t&&!t.busy){F(t,4);t.classList.remove('hurt');void t.offsetWidth;t.classList.add('hurt')}
+  await wait(260);F(d,5);await wait(200);F(d,null);if(t)F(t,null);d.busy=0}
+async function dive(d){if(d.busy)return;d.busy=1;d.classList.add('dive','under');await wait(700);
+  d.style.left=(20+Math.random()*120|0)+'px';d.classList.remove('under');F(d,5);await wait(260);F(d,6);await wait(260);F(d,null);d.classList.remove('dive');d.busy=0}
+document.addEventListener('click',e=>{const d=e.target.closest('.gut .dot');if(!d)return;
+  const g=d.parentElement;if(d.dataset.c==='merfolk')return dive(d);
+  atk(d,g.hasAttribute('data-duo')?[...g.children].find(x=>x!==d):null)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{const d=e.target;
+  if(e.isIntersecting&&e.intersectionRatio>.6)d.classList.add('in');
+  else if(!e.isIntersecting)d.classList.remove('in','hurt')}),{threshold:[0,.6]});
+document.querySelectorAll('#v-duel .gut .dot').forEach(d=>io.observe(d));
+let n=0;setInterval(()=>{if(document.hidden)return;const g=document.querySelector('#v-duel .gut[data-duo]');if(!g||!g.offsetParent)return; // 둘이 번갈아 치고받음
+  const a=[...g.children];if(!a.every(x=>x.classList.contains('in')))return;n++;atk(a[n%2],a[(n+1)%2])},2600);}
 </script>
 </body>
 </html>
