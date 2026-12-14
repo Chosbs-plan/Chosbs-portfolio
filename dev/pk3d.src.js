@@ -165,7 +165,7 @@ async function loadAll() {
   const tl = new TextureLoader();
   const tex = (f, flip) => { const t = tl.load(BASE + f); t.colorSpace = SRGBColorSpace; t.flipY = true; return t; };
   const T = { gun: tex('t_gun.webp'), atlas: tex('t_hamster.webp'), drone: tex('t_drone.webp'), blur: tex('t_propblur.png'), anvil: tex('t_anvil.webp') };
-  const names = ['revolver', 'treadmill', 'hamster', 'hamster_ride', 'drone', 'helmet', 'anvil'];
+  const names = ['revolver', 'treadmill', 'hamster', 'drone', 'anvil'];
   const g = await Promise.all(names.map(n => gl.loadAsync(BASE + n + '.glb')));
   const M = Object.fromEntries(names.map((n, i) => [n, g[i]]));
   const assign = (root, fn) => root.traverse(c => { if (c.isMesh) { const m = fn(c.material.name || '', c); if (m) c.material = m; } });
@@ -173,8 +173,7 @@ async function loadAll() {
   assign(M.revolver.scene, () => std({ map: T.gun, roughness: 0.5, metalness: 0.35 }));
   assign(M.treadmill.scene, () => std({ map: T.atlas, roughness: 0.8 }));
   const ham = std({ map: T.atlas, roughness: 0.85, alphaTest: 0.16 });
-  assign(M.hamster.scene, () => ham); assign(M.hamster_ride.scene, () => ham);
-  assign(M.helmet.scene, () => std({ map: T.drone, roughness: 0.5, metalness: 0.3 }));
+  assign(M.hamster.scene, () => ham);
   assign(M.anvil.scene, () => std({ map: T.anvil, roughness: 0.42, metalness: 0.15, emissive: 0x2a1a14 }));
   assign(M.drone.scene, (n, c) => /PropBlur/.test(n) ? std({ map: T.blur, transparent: true, depthWrite: false, opacity: 0.9 }) : /LED/.test(n) ? null : std({ map: T.drone, roughness: 0.45, metalness: 0.45 }));
   return M;
