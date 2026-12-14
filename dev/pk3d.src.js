@@ -405,19 +405,21 @@ export async function mountDesktop(view) {
   function placeTread(rect, k) { // 장치 1 왼쪽 여백: '매력을 만든 장치' 제목 아래
     const { w, cx } = colX(stories[0]);
     const top = rect.top + (col.firstElementChild ? 56 : 0);
-    const y0 = Math.max(top, 84), y1 = Math.min(rect.bottom, H - 24), h = Math.min(y1 - y0, 400);
+    const y0 = Math.max(top, 84), y1 = Math.min(rect.bottom, H - 24), mid = Math.max((y0 + y1) / 2 + 20, y0 + 120);
     const e0 = clamp((y1 - y0 - 260) / 140, 0, 1) * k, e = 1 - Math.pow(1 - e0, 3);
-    fitBand(treadG, TB, cx, y0, y0 + h, Math.min(w, 430), { e: Math.max(e, 0.001), dy: (1 - e) * 60, z: -40 });
+    const hop = Math.abs(Math.sin(t * 3.2)) * 3; // 살짝 통통
+    fitBand(treadG, TB, cx, mid - 105, mid + 105, Math.min(w * 0.8, 270), { e: Math.max(e, 0.001), dy: (1 - e) * 60 - hop, z: -40 });
+    treadG.rotation.z = Math.sin(t * 1.6) * 0.03;
     treadG.visible = e > 0.01;
   }
   function placeItems(rect, k) {
     const { w, cx } = colX(stories[1]);
-    const y0 = Math.max(rect.top, 84), y1 = Math.min(rect.bottom, H - 24), h = Math.min(y1 - y0, 640);
+    const y0 = Math.max(rect.top, 84), y1 = Math.min(rect.bottom, H - 24), mid = Math.max((y0 + y1) / 2 + 20, y0 + 200);
     const e0 = clamp((y1 - y0 - 380) / 160, 0, 1) * k, e = 1 - Math.pow(1 - e0, 3);
     const ee = Math.max(e, 0.001), gap = 18;
-    fitBand(droneG, DB, cx - (1 - e) * 120, y0, y0 + h * 0.6 - gap, Math.min(w * 0.95, 380), { e: ee, dy: Math.sin(t * 2) * 6 - (1 - e) * 80 });
+    fitBand(droneG, DB, cx - (1 - e) * 120, mid - 200, mid - gap, Math.min(w * 0.7, 250), { e: ee, dy: Math.sin(t * 2.4) * 8 - (1 - e) * 80 });
     droneG.rotation.set(0.32 + Math.sin(t * 1.3) * 0.04, -0.5 + Math.sin(t * 0.5) * 0.2, Math.sin(t * 1.7) * 0.05);
-    fitBand(R.hold, RB, cx, y0 + h * 0.62, y0 + h * 0.86, Math.min(w * 0.72, 230), { e: ee, dy: Math.sin(t * 1.6 + 1) * 4, z: 40 });
+    fitBand(R.hold, RB, cx, mid + 20, mid + 130, Math.min(w * 0.5, 165), { e: ee, dy: Math.sin(t * 2 + 1) * 5, z: 40 });
     R.hold.rotation.set(0.12, -0.35 + Math.sin(t * 0.7) * 0.1, 0.04);
     items.forEach(o => o.visible = e > 0.01);
     if (e > 0.5) { // 리볼버 클릭 영역 (화면 px)
