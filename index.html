@@ -444,6 +444,27 @@ html.fx .rv.in{opacity:1;transform:none}
 .next span{font-size:15px;color:var(--sub)}
 .next b{display:block;font-size:clamp(30px,4vw,44px);font-weight:700;letter-spacing:-.03em;margin-top:8px}
 .next:hover b{color:var(--acc)}
+/* SE: 캐릭터 디자인 */
+.chr-lead{font-size:16.5px;line-height:1.7;color:var(--sub)}
+.chr-grid{display:grid;gap:64px;margin-top:36px}
+.chr-card header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.chr-card h3{font-size:24px;font-weight:800;margin:0;letter-spacing:-.01em}
+.chr-card h3 small{font-size:15px;font-weight:500;color:var(--sub);margin-left:4px}
+.chr-motif{font-size:12.5px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.chr-role{flex-basis:100%;font-size:15px;color:var(--sub);margin:2px 0 0}
+.chr-line{margin-top:14px;font-size:16.5px;line-height:1.7}
+.chr-meta{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin:16px 0 6px}
+.chr-kw{display:flex;gap:6px;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+.chr-kw li{font-size:13.5px;padding:3px 11px;border-radius:999px;background:#f1f1f1}
+.chr-pal{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--sub)}
+.chr-pal span{margin-right:4px}
+.chr-pal i{width:18px;height:18px;border-radius:4px;background:var(--c);box-shadow:inset 0 0 0 1px #0002}
+.chr-map{table-layout:fixed}
+.chr-map th:first-child{width:118px}
+.chr-map th:nth-child(2){width:46%}
+.tbl.chr-map td:first-child{font-weight:700;padding-right:18px;word-break:keep-all;white-space:normal}
+.chr-map td{line-height:1.6}
+.chr-note{font-size:14.5px;color:var(--sub);margin-top:14px;line-height:1.65}
 /* 삼삼결투: 여백의 도트 캐릭터 (데스크톱 가로화면만) */
 #v-duel .story{position:relative}
 .gut{display:none;position:absolute;top:0;bottom:0;right:calc(100% + 36px);width:300px;pointer-events:none}
@@ -783,6 +804,36 @@ html.pk3d-aim,html.pk3d-aim *{cursor:crosshair!important}
     </div>
   </div></section>
 
+  <section class="sec"><h2>캐릭터 디자인</h2><div>
+    <p class="chr-lead">성격 하나마다 눈에 보이는 장치를 하나씩 붙이고, 그 장치가 애니메이션과 스킬까지 이어지도록 외형 컨셉을 썼습니다.</p>
+    <div class="chr-grid">
+      <article class="chr-card">
+        <header><h3>배넌 <small>Banon</small></h3><span class="chr-motif">바나나</span><p class="chr-role">P.I. 현장 전기 기술자 · 근중거리 어그로 딜러 · 충전식 스크랩 SMG "Volty"</p></header>
+        <p class="chr-line">폐허가 된 마트에서도 웃음을 잃지 않는 전기 공학자입니다. 고철과 전선으로 무기를 만들고, 회로를 새긴 망토로 동료를 지킵니다.</p>
+        <div class="chr-meta"><ul class="chr-kw"><li>낙천적</li><li>창의적</li><li>협동적</li><li>유쾌함</li></ul><div class="chr-pal"><span>색 방향</span><i style="--c:#f2cb2e" title="바나나 껍질 망토"></i><i style="--c:#7b5427" title="숙성 반점"></i><i style="--c:#3a3b3f" title="차콜 그레이 작업복"></i><i style="--c:#4fb6ff" title="스파크"></i></div></div>
+        <table class="tbl chr-map"><thead><tr><th>성격</th><th>외형 장치</th><th>애니메이션 · 스킬</th></tr></thead><tbody>
+          <tr><td data-l="성격">낙천적</td><td data-l="외형 장치">레게머리가 된 바나나 꼭지에서 튀는 스파크. 기분을 드러내고, 위험해도 꺼지지 않습니다</td><td data-l="애니메이션 · 스킬">스킬을 쓸 때 엄지를 치켜드는 리액션</td></tr>
+          <tr><td data-l="성격">창의적</td><td data-l="외형 장치">몸에 주렁주렁 단 개조 부품(멀티미터 · 전선 · 테이프), 망토 안쪽에 직접 그린 회로</td><td data-l="애니메이션 · 스킬">재장전 때 총을 툭툭 두드려 조정하는 모션, 수리 · 강화 스킬로 연결</td></tr>
+          <tr><td data-l="성격">협동적</td><td data-l="외형 장치">두꺼운 바나나 껍질 망토가 곧 전기장 생성기, 동료에게 달려가기 위한 부츠의 전기 코일</td><td data-l="애니메이션 · 스킬">위험한 동료 쪽으로 크게 한 발 내딛는 모션, 협동 스킬로 연결</td></tr>
+          <tr><td data-l="성격">유쾌함</td><td data-l="외형 장치">밟을 때마다 반짝이는 뒤꿈치 LED</td><td data-l="애니메이션 · 스킬">처치 뒤 총구의 스파크를 후 부는 제스처</td></tr>
+        </tbody></table>
+        <p class="chr-note">실루엣 — 상체보다 다리가 훨씬 긴 7.5등신, 1970~80년대 동구권풍 가스마스크와 노란 안광. 색이 많아지지 않게 작업복과 장갑을 차콜 그레이로 묶었습니다.</p>
+      </article>
+      <article class="chr-card">
+        <header><h3>브라인 신부 <small>Father Brine</small></h3><span class="chr-motif">피클</span><p class="chr-role">Frostbound 서리 사제 · CC와 지역 장악 · 샷건 "올 더블 딜(Ol' Double Dill)"</p></header>
+        <p class="chr-line">에덴 포자를 머금은 절임물에 한 번 더 절여진 피클입니다. 스포일의 몸과 P.I.의 기계로 다시 태어나, 냉장고 신을 섬기며 샷건으로 설교합니다.</p>
+        <div class="chr-meta"><ul class="chr-kw"><li>신실한</li><li>냉정한</li><li>과격한</li><li>변이를 받아들인 자</li></ul><div class="chr-pal"><span>색 방향</span><i style="--c:#f4f4ef" title="흰 사제복"></i><i style="--c:#7ec8f0" title="냉기 · 냉각수"></i><i style="--c:#9db46a" title="탁한 절임물"></i><i style="--c:#b9bec4" title="은색 병뚜껑"></i></div></div>
+        <table class="tbl chr-map"><thead><tr><th>성격</th><th>외형 장치</th><th>애니메이션 · 스킬</th></tr></thead><tbody>
+          <tr><td data-l="성격">신실한</td><td data-l="외형 장치">병뚜껑에 새긴 Frostbound 문양, 그 위의 긁힌 자국</td><td data-l="애니메이션 · 스킬">대기 때 병 머리를 숙여 기도하다가, 스킬을 쓸 땐 주먹을 쥐며 냉기를 분출합니다. 경건함과 폭력의 대비</td></tr>
+          <tr><td data-l="성격">냉정한</td><td data-l="외형 장치">병 양옆과 뒤에 낀 서리</td><td data-l="애니메이션 · 스킬">병과 뚜껑 틈에서 늘 피어오르는 냉기 파티클</td></tr>
+          <tr><td data-l="성격">과격한</td><td data-l="외형 장치">허리춤에 매단 녹지 않는 고드름과 미니 드라이아이스팩</td><td data-l="애니메이션 · 스킬">처치 뒤 "참회하라!", 연사할 때 병 속 피클이 미친 듯이 흔들림</td></tr>
+          <tr><td data-l="성격">변이를 받아들인 자</td><td data-l="외형 장치">스포일의 몸을 기계로 보강한 신체. 왼손은 네 손가락 기계 손, 오른손은 검은 촉수 손</td><td data-l="애니메이션 · 스킬">평소엔 로브로 감추고, 전투 때 드러냅니다</td></tr>
+        </tbody></table>
+        <p class="chr-note">실루엣 — 머리는 피클 하나가 떠 있는 유리병이고, 피클에는 얼굴을 두지 않았습니다. 흰 사제복에 밝은 파랑 포인트, 등의 냉각 코어와 어깨를 잇는 파이프가 푸르게 맥박칩니다.</p>
+      </article>
+    </div>
+  </div></section>
+
   <section class="sec det"><h2>시스템 상세</h2><div>
     <h3>4대 집단</h3>
     <table class="tbl"><thead><tr><th>집단</th><th>성격</th></tr></thead><tbody>
@@ -791,8 +842,6 @@ html.pk3d-aim,html.pk3d-aim *{cursor:crosshair!important}
       <tr><td data-l="집단">P.I.</td><td data-l="성격">보존 연구소입니다. 무기와 장비를 만들고 냉장고를 유지보수합니다 (초록)</td></tr>
       <tr><td data-l="집단">Watchers</td><td data-l="성격">포자 감시자입니다. 감염 조짐을 감시하고 필요하면 격리 · 처단합니다 (보라)</td></tr>
     </tbody></table>
-    <h3>캐릭터: 배넌</h3>
-    <p>P.I. 소속 현장 전기 기술자입니다. 과잉 행동형 과학 너드로 팀의 분위기 메이커입니다. 주 무기는 라이터 몸통과 코일 배럴로 만든 충전식 스크랩 SMG "Volty"입니다. 빠른 기동과 충전형 패시브로 적의 시선을 끄는 근중거리 어그로 딜러로 설계했습니다.</p>
     <h3>톤</h3>
     <p>Left 4 Dead의 어두운 공포 대신 북미 카툰 코미디입니다. 유쾌함 70%와 호드 슈터의 긴장 30%를 섞어, 웃으면서 긴장되는 경험을 목표로 했습니다.</p>
   </div></section>
