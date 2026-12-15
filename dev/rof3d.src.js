@@ -184,7 +184,7 @@ export async function mountSlot(view) {
     const tau = s0 < 0 ? 0 : t - s0, e = Math.max(spr(tau * 0.9), 0), width = Math.min(w * 0.8, 250);
     const sc = width / size0.x * e; turn.visible = e > 0.01;
     turn.position.copy(px(cx, y + (1 - eo(tau / 0.45)) * -50)); turn.scale.setScalar(Math.max(sc, 1e-4));
-    turn.rotation.set(-0.02, -0.42 + Math.sin(t * 0.5) * 0.06, Math.sin(t * 1.3) * 0.015);
+    turn.rotation.set(-0.02, 0.42 + Math.sin(t * 0.5) * 0.06, Math.sin(t * 1.3) * 0.015);
     // 릴
     reels.forEach(R => {
       if (R.spd > 0) {
