@@ -465,6 +465,16 @@ html.fx .rv.in{opacity:1;transform:none}
 .tbl.chr-map td:first-child{font-weight:700;padding-right:18px;word-break:keep-all;white-space:normal}
 .chr-map td{line-height:1.6}
 .chr-note{font-size:14.5px;color:var(--sub);margin-top:14px;line-height:1.65}
+/* ARCHIVE: 여백의 아스키 몬스터 */
+#v-archive .story{position:relative}
+.asc{position:absolute;pointer-events:auto;margin:0;cursor:pointer;opacity:0;transition:opacity .2s}
+.asc.in{opacity:1}
+.asc canvas{display:block}
+.asc figcaption{font:12.5px 'GM Pixel',monospace;color:var(--sub);margin-top:6px;white-space:nowrap}
+.asc.hurt canvas{animation:t1hurt .35s}
+.asc .dmg{position:absolute;top:30%;font:700 16px 'GM Pixel',monospace;color:#e5482a;pointer-events:none;animation:ascdmg .9s ease-out forwards;white-space:nowrap}
+.asc .dmg.crit{color:#c58a00;font-size:19px}
+@keyframes ascdmg{0%{transform:translate(-50%,0) scale(.6);opacity:0}15%{transform:translate(-50%,-10px) scale(1.15);opacity:1}100%{transform:translate(-50%,-46px);opacity:0}}
 /* 삼삼결투: 여백의 도트 캐릭터 (데스크톱 가로화면만) */
 #v-duel .story{position:relative}
 .gut{display:none;position:absolute;top:0;bottom:0;right:calc(100% + 36px);width:300px;pointer-events:none}
@@ -1247,7 +1257,7 @@ html.pk3d-aim,html.pk3d-aim *{cursor:crosshair!important}
   </div></section>
 
   <section class="sec"><h2>매력을 만든 장치</h2><div>
-    <div class="story">
+    <div class="story"><div class="gut" aria-hidden="true"><figure class="asc" data-spr="gargoyle_s" data-d="0" style="left:20px;top:130px"><canvas></canvas><figcaption>가고일 · 1층 수호자</figcaption></figure><figure class="asc" data-spr="redcap_s" data-d="0.25" style="left:150px;top:420px"><canvas></canvas><figcaption>레드캡 · 1층</figcaption></figure></div>
       <p class="n">장치 1</p>
       <h3>직업의 벽을 넘는 각인 조합</h3>
       <p class="intent"><b>노린 것</b> — 공략을 따라 하기보다, "이 각인을 저 직업에 끼우면 어떨까?"를 상상하게 만드는 것입니다.</p>
@@ -1271,7 +1281,7 @@ html.pk3d-aim,html.pk3d-aim *{cursor:crosshair!important}
       </div>
       <p class="lesson">빌드 선택지를 늘릴 때는 선택지마다 대가도 함께 달아야 합니다. 공짜인 선택지가 하나라도 있으면 모두 그쪽으로 몰립니다.</p>
     </div>
-    <div class="story">
+    <div class="story"><div class="gut" aria-hidden="true"><figure class="asc" data-spr="underking_s" data-d="0" style="left:70px;top:120px"><canvas></canvas><figcaption>명계의 왕 · 6층</figcaption></figure><figure class="asc" data-spr="fallenstar_s" data-d="0.2" style="left:0px;top:470px"><canvas></canvas><figcaption>떨어진 별 · 8층 수호자</figcaption></figure></div>
       <p class="n">장치 2</p>
       <h3>잃을 수 있어야 준비합니다</h3>
       <p class="intent"><b>노린 것</b> — 던전에 들어가기 전에 한 번 더 장비를 점검하게 만드는 긴장입니다. 준비한 만큼 깰 수 있고, 준비해도 어려운 구간이 있는 하드코어입니다.</p>
@@ -1307,6 +1317,13 @@ html.pk3d-aim,html.pk3d-aim *{cursor:crosshair!important}
     <h3>층 구성</h3>
     <p>층마다 다른 세계의 역사가 섞여 있습니다. 6층 「저승」은 벽 구간, 7층은 멸망한 기계 문명, 8층 「기울어진 하늘」은 별자리가 도는 천문 문명, 마지막 10층은 성좌들이 사는 곳입니다.</p>
   </div></section>
+
+  <section class="sec"><h2>앞으로</h2><ul class="etc">
+    <li><b>10층과 엔딩</b><span>지금은 9층 「어긋난 메아리」까지 열려 있습니다. 마지막 10층은 성좌들이 사는 층이고, 엔딩은 서두르지 않고 만들 계획입니다.</span></li>
+    <li><b>하드코어 서버</b><span>오래 즐기는 게임으로 키우려 합니다. 유저끼리 사고파는 거래소, 랭킹, 높은 강화에 성공하면 모두에게 알리는 월드 알림을 계획하고 있습니다.</span></li>
+    <li><b>로그인과 서버 판정</b><span>구글 로그인을 붙이고, 주요 판정 · 그림 · 능력치를 서버에서 받아 오게 해서 HTML 파일만 가져가서는 플레이할 수 없게 할 생각입니다. 서버 작업은 지금 보류해 두었습니다.</span></li>
+    <li><b>4개 언어</b><span>문장을 처음부터 언어 파일로 분리해 두었습니다. 지금은 한국어와 영어가 있고, 일본어와 중국어를 이어서 넣습니다.</span></li>
+  </ul></section>
 
   <section class="sec"><h2>그 밖의 고민</h2><ul class="etc">
     <li><b>정답 조합 쏠림</b><span>6층까지 돌려 보니 수호기사 · 사제 · 저격수 · 원소술사 파티만 승률 93~100%로 압도적이었습니다. 사제 없이도 회복할 수 있게, 체력을 대가로 치유하는 기술 같은 대안을 넣었습니다.</span></li>
@@ -2078,6 +2095,9 @@ chk();addEventListener('hashchange',()=>setTimeout(chk,60));matchMedia(DESK).add
 document.querySelectorAll('.rvbtn').forEach(b=>b.addEventListener('click',()=>mod().then(m=>m.openRevolver()).catch(e=>console.warn(e))));}
 {const DESK='(min-width: 1200px) and (orientation: landscape) and (hover: hover) and (pointer: fine)',v=document.getElementById('v-site');let P=null;const mod=()=>P||(P=import('./js/cc3d.js'));
 const chk=()=>{if(v&&!v.hidden&&matchMedia(DESK).matches)mod().then(m=>m.mountSite(v)).catch(e=>console.warn(e))};
+chk();addEventListener('hashchange',()=>setTimeout(chk,60));matchMedia(DESK).addEventListener('change',chk);}
+{const DESK='(min-width: 1200px) and (orientation: landscape) and (hover: hover) and (pointer: fine)',v=document.getElementById('v-archive');let P=null;const mod=()=>P||(P=import('./js/arc-gut.js'));
+const chk=()=>{if(v&&!v.hidden&&matchMedia(DESK).matches)mod().then(m=>m.mountArchive(v)).catch(e=>console.warn(e))};
 chk();addEventListener('hashchange',()=>setTimeout(chk,60));matchMedia(DESK).addEventListener('change',chk);}
 </script>
 <script>
