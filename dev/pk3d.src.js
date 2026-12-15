@@ -1,4 +1,4 @@
-// 원본 소스 — 빌드: npx esbuild dev/pk3d.src.js dev/cc3d.src.js --bundle --splitting --format=esm --minify --outdir=js --chunk-names=chunk-[hash] (three@0.170.0)
+// 원본 소스 — 빌드: npx esbuild dev/pk3d.src.js dev/cc3d.src.js dev/rof3d.src.js --bundle --splitting --format=esm --minify --outdir=js --chunk-names=chunk-[hash] (three@0.170.0)
 // No More Pickles in Hell — 포트폴리오 3D 연출
 //  데스크톱(가로 넓은 화면 · 마우스): 페이지 왼쪽 여백에서 자연스럽게
 //    장치 1 — 피클병이 던져져 벨트에 실려 가다 끝에서 떨어져 깨지는 런닝머신

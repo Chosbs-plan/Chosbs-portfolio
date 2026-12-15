@@ -465,6 +465,16 @@ html.fx .rv.in{opacity:1;transform:none}
 .tbl.chr-map td:first-child{font-weight:700;padding-right:18px;word-break:keep-all;white-space:normal}
 .chr-map td{line-height:1.6}
 .chr-note{font-size:14.5px;color:var(--sub);margin-top:14px;line-height:1.65}
+/* RoF: 여백의 슬롯머신 */
+.rof-fx{position:fixed;inset:0;pointer-events:none;z-index:9}
+.rof-pop{position:absolute;transform:translate(-50%,-50%);font:700 13px/1 Pretendard,sans-serif;color:#fff;background:#1a1a1a;padding:6px 11px;border-radius:999px;white-space:nowrap;animation:rofpop 1.5s ease-out forwards;box-shadow:0 3px 10px #0002}
+.rof-pop.jack{font-size:18px;padding:8px 14px;background:#c98a00;letter-spacing:.02em}
+.rof-pop.hold{background:#3f6b8a}
+.rof-pop.open{background:#b0352a}
+.rof-pop.miss{background:#fff;color:#777;box-shadow:inset 0 0 0 1px #ddd}
+@keyframes rofpop{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}12%{opacity:1;transform:translate(-50%,-60%) scale(1.08)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-150%)}}
+.rof-coin{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#f2b827 55%,#b47c10);box-shadow:0 0 0 1.5px #7a5208 inset;animation:rofcoin 1.2s cubic-bezier(.2,.7,.4,1) both}
+@keyframes rofcoin{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:1}60%{transform:translate(var(--dx),var(--dy)) scale(1)}100%{transform:translate(calc(var(--dx)*1.2),calc(var(--dy) + 160px)) scale(.9);opacity:0}}
 /* ARCHIVE: 여백의 아스키 몬스터 */
 #v-archive .story{position:relative}
 .asc{position:absolute;pointer-events:auto;margin:0;cursor:pointer;opacity:0;transition:opacity .2s}
@@ -2095,6 +2105,9 @@ chk();addEventListener('hashchange',()=>setTimeout(chk,60));matchMedia(DESK).add
 document.querySelectorAll('.rvbtn').forEach(b=>b.addEventListener('click',()=>mod().then(m=>m.openRevolver()).catch(e=>console.warn(e))));}
 {const DESK='(min-width: 1200px) and (orientation: landscape) and (hover: hover) and (pointer: fine)',v=document.getElementById('v-site');let P=null;const mod=()=>P||(P=import('./js/cc3d.js'));
 const chk=()=>{if(v&&!v.hidden&&matchMedia(DESK).matches)mod().then(m=>m.mountSite(v)).catch(e=>console.warn(e))};
+chk();addEventListener('hashchange',()=>setTimeout(chk,60));matchMedia(DESK).addEventListener('change',chk);}
+{const DESK='(min-width: 1200px) and (orientation: landscape) and (hover: hover) and (pointer: fine)',v=document.getElementById('v-fables');let P=null;const mod=()=>P||(P=import('./js/rof3d.js'));
+const chk=()=>{if(v&&!v.hidden&&matchMedia(DESK).matches)mod().then(m=>m.mountSlot(v)).catch(e=>console.warn(e))};
 chk();addEventListener('hashchange',()=>setTimeout(chk,60));matchMedia(DESK).addEventListener('change',chk);}
 {const DESK='(min-width: 1200px) and (orientation: landscape) and (hover: hover) and (pointer: fine)',v=document.getElementById('v-archive');let P=null;const mod=()=>P||(P=import('./js/arc-gut.js'));
 const chk=()=>{if(v&&!v.hidden&&matchMedia(DESK).matches)mod().then(m=>m.mountArchive(v)).catch(e=>console.warn(e))};

@@ -1,4 +1,4 @@
-// 원본 소스 — 빌드: npx esbuild dev/pk3d.src.js dev/cc3d.src.js --bundle --splitting --format=esm --minify --outdir=js --chunk-names=chunk-[hash] (three@0.170.0)
+// 원본 소스 — 빌드: npx esbuild dev/pk3d.src.js dev/cc3d.src.js dev/rof3d.src.js --bundle --splitting --format=esm --minify --outdir=js --chunk-names=chunk-[hash] (three@0.170.0)
 // 우당탕 건설단 — 포트폴리오 3D 연출 (데스크톱 가로화면 · 마우스일 때만)
 //   장치 1 — 너구리와 개구리의 술래잡기: 술래(빨간 표시)가 쫓다가 잡으면, 잡힌 쪽이 멀리 밀쳐지며 새 술래가 됨. 술래만 높이 뜀
 //   장치 2 — 공사장 대난투: 너구리가 망치로 연타, 개구리는 맞을수록 경직이 줄고(막대) 마지막엔 대쉬로 빠져나감. 누르면 너구리가 휘두름
