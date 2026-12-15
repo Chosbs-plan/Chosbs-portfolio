@@ -71,11 +71,13 @@ function build(A) {
   }
   reels.sort((a, b) => a.piv.position.y - b.piv.position.y); // 화면 왼쪽 → 오른쪽
   // 레버(handle2): 아래 끝을 축으로 당김
+  if (parts.handle) parts.handle.visible = false; // 번개 모양 크랭크는 빼고 빨간 손잡이 레버만
   const lever = parts.handle2; let leverPiv = null;
-  if (lever) {
-    const rel = inv.clone().multiply(lever.matrixWorld), p = lever.geometry.attributes.position; let lo = null;
-    for (let k = 0; k < p.count; k++) { v.fromBufferAttribute(p, k).applyMatrix4(rel); if (!lo || v.z < lo.z) lo = v.clone(); }
-    leverPiv = new Group(); leverPiv.position.copy(lo); root.add(leverPiv); leverPiv.attach(lever);
+  if (lever) { // 레버 아래 끝(옆면 허브 중심)을 축으로, 모델의 옆 방향(y) 축을 따라 앞쪽으로 넘어감
+    const rel = inv.clone().multiply(lever.matrixWorld), p = lever.geometry.attributes.position, pts = []; let zmin = Infinity;
+    for (let k = 0; k < p.count; k++) { v.fromBufferAttribute(p, k).applyMatrix4(rel); pts.push(v.clone()); zmin = Math.min(zmin, v.z); }
+    const base = new Vector3(), low = pts.filter(q => q.z < zmin + 1.5); low.forEach(q => base.add(q)); base.divideScalar(low.length);
+    leverPiv = new Group(); leverPiv.position.copy(base); root.add(leverPiv); leverPiv.attach(lever);
   }
   // 커튼: 바깥쪽 끝을 축으로 접어 걷음 (curtain = 오른쪽 5번 릴, curtain2 = 왼쪽 1번 릴)
   const curt = {};
@@ -145,7 +147,7 @@ export async function mountSlot(view) {
     // 첫 스핀: 대부분 두 칸이 같은 문양 (고정할 거리)
     const plan = {}; V.forEach(i => { plan[i] = Math.floor(Math.random() * N); });
     if (Math.random() < 0.8) { const a = pick(V), b = pick(V.filter(x => x !== a)); plan[a] = plan[b] = T; V.filter(x => x !== a && x !== b).forEach(i => { if (plan[i] === T) plan[i] = (T + 1 + i) % N; }); }
-    await wait(200); await spinReels(V, plan);
+    await wait(190); await spinReels(V, plan); // 레버가 바닥에 닿을 때 릴이 돌기 시작
     for (let k = 0; k < 2; k++) {
       const ic = V.map(i => reels[i].icon); if (ic.every(x => x === ic[0])) break;
       // 가장 많이 나온 문양을 고정 (최대 2칸)
@@ -169,7 +171,7 @@ export async function mountSlot(view) {
     } else pop('다음 기회에', 'miss');
     await wait(500); reels.forEach(r => { r.held = false; }); busy = false;
   }
-  let leverPull = 0, leverA = 0, jackT = -1e9;
+  let leverPull = 0, leverT = -1, jackT = -1e9;
 
   // ---- 프레임 ----
   const colX = () => { const L = col.getBoundingClientRect(), tx = story.getBoundingClientRect().left, x0 = Math.max(16, L.left - 90), x1 = Math.min(tx - 28, L.right + 20); return { w: x1 - x0, cx: (x0 + x1) / 2 }; };
@@ -201,13 +203,20 @@ export async function mountSlot(view) {
       R.m.material.emissiveIntensity = R.held ? 0.35 + Math.sin(t * 8) * 0.15 : Math.max(0, R.m.material.emissiveIntensity - dt * 2);
     });
     // 레버: 당겼다 튕겨 돌아옴
-    if (lever) { if (leverPull > 0) { leverA = Math.min(1, leverA + dt * 9); if (leverA >= 1) leverPull = 0; } else leverA = Math.max(0, leverA - dt * 3.2); lever.rotation.x = -0.75 * eo(leverA); }
+    if (lever) { // 당김: 0.18초에 끝까지 → 잠깐 멈춤 → 스프링처럼 돌아오며 살짝 흔들리다 멈춤
+      if (leverPull > 0) { leverT = 0; leverPull = 0; } if (leverT >= 0) leverT += dt;
+      const A = 1.15, u = leverT; let a = 0;
+      if (u < 0) a = 0; else if (u < 0.18) { const k = u / 0.18; a = A * k * k * (3 - 2 * k); }
+      else if (u < 0.27) a = A * (1 + 0.03 * Math.sin((u - 0.18) * 60));
+      else { const w = u - 0.27; a = A * Math.exp(-w * 7.5) * Math.cos(w * 15); if (w > 1.2) { a = 0; leverT = -1; } }
+      lever.rotation.set(0, Math.max(a, -0.12), 0);
+    }
     // 커튼
     Object.values(curt).forEach(c => { c.open += (c.to - c.open) * Math.min(1, dt * 5); c.piv.scale.y = 1 - 0.88 * c.open; });
     // 리스핀 버튼 불빛 · 잭팟 불빛
     respins.forEach(m => { const on = (m.userData.glow || 0) > now; m.material.emissive.setRGB(on ? 1 : 0, on ? 0.75 : 0, on ? 0.3 : 0); });
-    const jk = Math.max(0, 1 - (now - jackT) / 1400); R0.M.body.emissiveIntensity = 0.5 + jk * (1.2 + Math.sin(t * 30) * 0.6);
-    flash.intensity = jk * 900000 * (sc * sc / 4); flash.position.copy(turn.position).add(new Vector3(0, 0, width * 0.9));
+    const jk = Math.max(0, 1 - (now - jackT) / 1400); R0.M.body.emissiveIntensity = 0.5 + jk * (0.35 + Math.sin(t * 30) * 0.25); // 간판 전구가 깜빡이는 정도로만
+    flash.intensity = jk * 60000 * (sc * sc / 4); flash.position.copy(turn.position).add(new Vector3(0, 0, width * 0.9));
     // 클릭 영역
     if (e > 0.8) { const B = new Box3().setFromObject(turn); let l = 1e9, rr = -1e9, tp = 1e9, bt = -1e9;
       for (const X of [B.min.x, B.max.x]) for (const Y of [B.min.y, B.max.y]) for (const Z of [B.min.z, B.max.z]) { const [sx, sy] = toScreen(new Vector3(X, Y, Z)); l = Math.min(l, sx); rr = Math.max(rr, sx); tp = Math.min(tp, sy); bt = Math.max(bt, sy); }
@@ -222,5 +231,5 @@ export async function mountSlot(view) {
   const wake = () => { const r = story.getBoundingClientRect(); if (mq.matches && !view.hidden && r.bottom > 0 && r.top < innerHeight) start(); else stop(); };
   addEventListener('scroll', wake, { passive: true }); addEventListener('resize', wake); mq.addEventListener('change', wake); addEventListener('hashchange', () => setTimeout(wake, 60));
   canvas.style.display = 'none'; wake();
-  window.__rof3d = { story, play: playTurn, get rect() { return rect; }, get open() { return open; }, reels, curt };
+  window.__rof3d = { story, lever, jack: () => { jackT = performance.now(); coins(); pop("JACKPOT ×" + open, "jack"); }, play: playTurn, get rect() { return rect; }, get open() { return open; }, reels, curt };
 }
