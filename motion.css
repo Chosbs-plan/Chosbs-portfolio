@@ -1,0 +1,77 @@
+/* ===== 시안: 연출 레이어 (레퍼런스: Tab Bar Part 16의 움직임 원리) =====
+   도착은 스프링(살짝 넘침), 떠남은 감속. 0.28~0.42초. 위치·크기만 움직임. */
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--out:cubic-bezier(.4,0,.2,1);--tA:.42s;--tB:.28s}
+
+/* 01 · 메뉴 밑줄이 따라 이동 */
+.hd nav{position:relative}
+.hd nav a{position:relative;transition:color var(--tB) var(--out)}
+.hd nav a.cur{color:var(--ink)}
+.mx-bar{position:absolute;left:0;bottom:-7px;height:2px;width:0;background:var(--acc);border-radius:2px;opacity:0;
+  transform:translateX(0);transition:transform var(--tA) var(--spring),width var(--tA) var(--spring),opacity var(--tB) var(--out);pointer-events:none}
+.mx-bar.on{opacity:1}
+
+/* 01 · 게임이 바뀌어 온 길: 검정 선 위 주황 구간이 단계를 따라감 */
+.flow.evo{position:relative}
+.mx-seg{position:absolute;top:-2px;left:0;height:2px;background:var(--acc);pointer-events:none;
+  transition:transform var(--tA) var(--spring),width var(--tA) var(--spring)}
+.flow.evo>div{transition:background-color var(--tB) var(--out)}
+.flow.evo>div.mx-hot b{color:var(--acc)}
+
+/* 02 · 썸네일이 커서 지점을 중심으로 부풀고, 놓으면 스프링으로 복귀 */
+.item .cover{transition:transform var(--tA) var(--spring)!important}
+.item:hover .cover{transform:scale(1.035)!important}
+
+/* 05 · 작품 페이지 섹션 번호 레일 (PC) */
+.mx-rail{position:fixed;left:max(16px,calc((100vw - 1120px)/2 - 150px));top:50%;transform:translateY(-50%);z-index:9;display:none;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.mx-rail.on{display:flex}
+.mx-rail a{display:flex;align-items:center;gap:0;text-decoration:none;color:var(--sub);height:26px}
+.mx-rail .n{font-family:'OE Unbounded','Arial Black',Impact,sans-serif;font-weight:900;font-size:11px;width:26px;color:#b9b9b9;transition:color var(--tB) var(--out)}
+.mx-rail .t{display:inline-block;max-width:0;overflow:hidden;white-space:nowrap;font-size:13.5px;font-weight:600;color:var(--ink);opacity:0;
+  transition:max-width var(--tA) var(--spring),opacity var(--tB) var(--out),margin var(--tA) var(--spring)}
+.mx-rail .ln{display:inline-block;width:10px;height:2px;background:#d4d4d4;margin-right:8px;transition:width var(--tA) var(--spring),background var(--tB) var(--out)}
+.mx-rail a.cur .n{color:var(--acc)}
+.mx-rail a.cur .ln{width:22px;background:var(--acc)}
+.mx-rail a.cur .t{max-width:180px;opacity:1}
+.mx-rail .t{background:#fffffff2;padding-right:6px;border-radius:4px}
+html.lb-on .mx-rail{display:none!important}
+.mx-rail a:hover .t{max-width:180px;opacity:.65}
+.mx-rail a.cur:hover .t{opacity:1}
+@media(max-width:1440px){.mx-rail{display:none!important}}
+
+/* 05 · 자세히 보기: 화살표가 밀리며 작품 이름이 펼쳐짐 */
+.item .go{display:inline-flex;align-items:baseline;white-space:nowrap}
+.item .go .gx{display:inline-block;max-width:0;overflow:hidden;opacity:0;vertical-align:bottom;transition:max-width var(--tA) var(--spring),opacity var(--tB) var(--out)}
+.item .go .ga{display:inline-block;margin-left:6px;transition:transform var(--tA) var(--spring)}
+.item:hover .go .gx{max-width:22em;opacity:1}
+.item:hover .go .ga{transform:translateX(4px)}
+
+/* 03 · 문서 확대: 그 자리에서 떠오르고, 원래 자리엔 윤곽만 */
+.doc-shot.mx-lift img{visibility:hidden}
+.doc-shot.mx-lift{box-shadow:none;transform:none!important;border-style:dashed;border-color:#cfcfcf;background:var(--soft)}
+.doc-shot.mx-lift::after{opacity:0}
+#lb{transition:background-color var(--tA) var(--out)}
+#lb.mx-pre{background:#11111100}
+#lb.mx-pre .x,#lb.mx-pre p{opacity:0}
+#lb .x,#lb p{transition:opacity var(--tB) var(--out)}
+
+/* 06 · 확정 순간의 작은 입자 */
+.mx-dot{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--acc);pointer-events:none;z-index:300}
+.ft dd.mx-copy{cursor:copy}
+.ft dd.mx-copy:hover{color:var(--acc)}
+.mx-toast{display:inline-block;margin-left:10px;font-size:13px;font-weight:600;color:var(--acc);opacity:0;transform:translateY(4px);transition:opacity var(--tB) var(--out),transform var(--tA) var(--spring)}
+.mx-toast.on{opacity:1;transform:none}
+
+/* 게임 모드에서는 끔 */
+html.gm .mx-bar,html.gm .mx-rail,html.gm .mx-seg{display:none!important}
+
+@media (prefers-reduced-motion:reduce){
+  .mx-bar,.mx-seg,.mx-rail *,.item .cover,.item .go *,#lb,.mx-toast{transition:none!important}
+}
+
+/* 연락: 긴 주소가 글자 단위로 끊기지 않게 */
+html body .ft dd{overflow-wrap:normal;word-break:keep-all}
+html body .ft dd .mx-mail{white-space:nowrap}
+@media(max-width:560px){html body .ft dl{grid-template-columns:1fr;gap:2px 0}html body .ft dt{font-size:14px;margin-top:14px}html body .ft dt:first-child{margin-top:0}html body .ft dd{font-size:16px}}
+
+html body .gal.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:700px){html body .gal.g3{grid-template-columns:1fr}}
