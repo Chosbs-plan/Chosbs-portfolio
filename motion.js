@@ -211,3 +211,19 @@
     box.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
   });
 })();
+
+/* ---------- 경력기술서 받기: Claude 아티팩트 안에서는 downloads 기능으로, 일반 사이트에서는 그냥 링크로 ---------- */
+(() => {
+  const inClaude = /claude|anthropic/.test(location.hostname);
+  if (!inClaude || !window.claude || typeof window.claude.use !== 'function') return;
+  let dl = null;
+  window.claude.use('downloads').then(n => { dl = n; }).catch(() => {});
+  document.addEventListener('click', async e => {
+    const a = e.target.closest('a.cvdl'); if (!a || !dl) return;
+    e.preventDefault();
+    try {
+      const r = await fetch(a.getAttribute('href')); const b = await r.blob();
+      await dl.save({ filename: a.getAttribute('download') || 'resume.pdf', data: b });
+    } catch (err) { if (!err || err.code !== 'declined') window.open(a.href, '_blank', 'noopener'); }
+  });
+})();

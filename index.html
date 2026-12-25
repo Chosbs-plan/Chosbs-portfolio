@@ -2223,6 +2223,6 @@ document.querySelectorAll('#v-duel .gut .dot').forEach(d=>io.observe(d));
 let n=0;setInterval(()=>{if(document.hidden)return;const g=document.querySelector('#v-duel .gut[data-duo]');if(!g||!g.offsetParent)return; // 둘이 번갈아 치고받음
   const a=[...g.children];if(!a.every(x=>x.classList.contains('in')))return;n++;atk(a[n%2],a[(n+1)%2])},2600);}
 </script>
-<script src="motion.js?v=2"></script>
+<script src="motion.js?v=3"></script>
 </body>
 </html>
