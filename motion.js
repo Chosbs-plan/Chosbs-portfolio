@@ -184,3 +184,30 @@
   refresh();
 
 })();
+
+/* ---------- 30초 요약 → 장치로 이동 (해시 라우팅과 충돌하지 않게) ---------- */
+(() => {
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-jump]'); if (!a) return;
+    const t = document.getElementById(a.dataset.jump); if (!t) return;
+    e.preventDefault();
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    t.classList.remove('mx-flash'); void t.offsetWidth; t.classList.add('mx-flash');
+  });
+})();
+
+/* ---------- 장치 옆 "트레일러 m:ss부터 보기": 페이지 안 플레이어를 그 시점부터 재생 ---------- */
+(() => {
+  document.addEventListener('click', e => {
+    const b = e.target.closest('a.tsb'); if (!b || !window.ytCanEmbed) return;
+    const art = b.closest('.pv'); const box = art && art.querySelector(':scope > .shot.yt'); if (!box) return;
+    e.preventDefault();
+    const t = parseInt(b.dataset.ts, 10) || 0, id = box.dataset.yt;
+    let f = box.querySelector('iframe');
+    if (!f) { const a = box.querySelector('a'); if (a) a.click(); f = box.querySelector('iframe'); }
+    if (f) f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&start=' + t;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    box.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+})();

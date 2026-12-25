@@ -75,3 +75,30 @@ html body .ft dd .mx-mail{white-space:nowrap}
 
 html body .gal.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:700px){html body .gal.g3{grid-template-columns:1fr}}
+
+/* ---------- 30초 요약 ---------- */
+html body .tldr{margin-top:28px;padding:18px 20px;background:var(--soft);border-radius:10px}
+html body .tldr .tk{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--acc)}
+html body .tldr dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 22px;margin:0;font-size:15.5px;line-height:1.6}
+html body .tldr dt{color:var(--sub);white-space:nowrap}
+html body .tldr dd{margin:0;font-weight:600}
+html body .tldr a{color:inherit;text-decoration:none;border-bottom:1.5px solid #c9c9c9;transition:border-color .2s}
+html body .tldr a:hover,html body .tldr a:focus-visible{border-color:var(--acc);outline:none}
+html body .tldr .src{display:inline-block;margin-left:8px;padding:1px 7px;font-size:12.5px;font-weight:500;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:999px;white-space:nowrap;vertical-align:1px}
+@media(max-width:560px){html body .tldr dl{grid-template-columns:1fr;gap:2px}html body .tldr dd{margin-bottom:8px}html body .tldr .src{margin:4px 0 0}}
+html body .story.mx-flash{animation:mxflash 1.6s ease-out}
+@keyframes mxflash{0%,30%{box-shadow:0 0 0 10px #e5482a1f;background:#e5482a0d}100%{box-shadow:0 0 0 10px #e5482a00;background:transparent}}
+@media (prefers-reduced-motion:reduce){html body .story.mx-flash{animation:none}}
+
+/* ---------- 경력기술서 버튼 ---------- */
+html body .cvdl{display:inline-block;margin-top:24px;color:var(--ink);text-decoration:none}
+
+/* ---------- 마스코트: 자리가 없으면 말풍선 대신 알림점 ---------- */
+html body .guide button{position:relative}
+html body .guide.has button::after{content:"";position:absolute;top:6px;right:6px;width:12px;height:12px;border-radius:50%;background:var(--acc);border:2px solid #fff}
+html body .story[id]{scroll-margin-top:96px}
+
+/* ---------- 트레일러 시점 버튼 ---------- */
+html body .tsb{display:inline-flex;align-items:center;gap:6px;margin:2px 0 14px;padding:5px 12px;font-size:13.5px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;background:#fff;transition:border-color .2s,color .2s}
+html body .tsb:hover,html body .tsb:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
+html.gm .tsb,#ga .tsb{display:none}

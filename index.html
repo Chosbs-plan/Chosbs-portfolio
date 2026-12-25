@@ -64,7 +64,7 @@ html.lb-on,html.lb-on body{overflow:hidden}
 </style>
 <script>try{if(sessionStorage.getItem('gm')==='1')document.documentElement.classList.add('gm')}catch(e){}</script>
 <script>(function(){var show=true;try{show=!localStorage.getItem('oeIntro')}catch(e){}try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)show=false}catch(e){}var r;window.oeReady=new Promise(function(f){r=f});window.oeDone=r;if(show)document.documentElement.classList.add('oe-on');else r();})();</script>
-<link rel="stylesheet" href="motion.css?v=1">
+<link rel="stylesheet" href="motion.css?v=2">
 </head>
 <body>
 <div id="oeIntro" role="img" aria-label="OddEngine 로고 인트로">
@@ -355,6 +355,7 @@ html.fx .rv.in{opacity:1;transform:none}
         <dt>PD 경험</dt><dd>5인 · 12인 · 18인 팀</dd>
         <dt>사용 툴</dt><dd>Unity, Unreal Engine, Excel, Notion, Aseprite, AI 프로토타이핑(Claude)</dd>
       </dl>
+      <a class="go cvdl" href="docs/resume.pdf" download="김도근_경력기술서.pdf" target="_blank" rel="noopener">경력기술서 PDF 받기 ↓</a>
     </div>
   </div>
   <div class="sh" style="margin-top:clamp(64px,8vw,104px)"><h2>여섯 작품에서 얻은 원칙</h2></div>
@@ -612,6 +613,7 @@ html.pk3d-aim,html.pk3d-aim *{cursor:crosshair!important}
     <h1>No More Pickles in Hell</h1>
     <p class="d">피클모독죄로 지옥에 끌려온 수감자가 피클병을 깨서 돈을 모아, 666,666,666짜리 탈출구 열쇠를 사야 합니다. 깨는 게 곧 돈입니다.</p>
     <dl class="spec"><div><dt>역할</dt><dd>PD · 기획 · 이펙트 · 애니메이션 · 사운드 · UI</dd></div><div><dt>기간</dt><dd>2026.07 – 개발 중</dd></div><div><dt>팀</dt><dd>Team OddEngine 5인<br><span class="mix"><i>기획 1</i> · <i>그래픽 2</i> · <i>프로그래밍 2</i></span></dd></div><div><dt>장르</dt><dd>1인칭 물리 파괴 + 인크리멘탈</dd></div><div><dt>엔진 · 플랫폼</dt><dd>Unity 6 · PC · 출시 목표 2027 하반기</dd></div></dl>
+    <div class="tldr"><p class="tk">30초 요약</p><dl><dt>핵심 장치</dt><dd><a href="#pickles" data-jump="dv-pickles-1">깨는 순간이 곧 보상이 되게</a> · <a href="#pickles" data-jump="dv-pickles-2">매일 새 장난감이 열리는 성장</a></dd><dt>결과</dt><dd>게임 오버율 68% → 40%<span class="src">시뮬레이션 · 처음 해 보는 사람 수준 400회</span></dd></dl></div>
   </header>
   <div class="shot yt" data-yt="hkVj4jMbYik"><a href="https://www.youtube.com/watch?v=hkVj4jMbYik" target="_blank" rel="noopener"><img src="img/pk-hero.webp" alt="No More Pickles in Hell 공식 트레일러" width="1280" height="720"><span class="play" aria-hidden="true"></span><span class="ytl">YouTube에서 재생</span></a></div>
   <p class="small">공식 트레일러 · 3분 38초 · <a href="https://www.youtube.com/watch?v=hkVj4jMbYik" target="_blank" rel="noopener">YouTube</a></p>
@@ -651,10 +653,11 @@ html.pk3d-aim,html.pk3d-aim *{cursor:crosshair!important}
   </div></section>
 
   <section class="sec"><h2>매력을 만든 장치</h2><div>
-    <div class="story">
+    <div class="story" id="dv-pickles-1">
       <p class="n">장치 1</p>
       <h3>깨는 순간이 곧 보상이 되게</h3>
       <p class="intent"><b>노린 것</b> — 같은 행동을 반복해도 매번 통쾌하게 느껴지는 것입니다.</p>
+      <a class="tsb" href="https://www.youtube.com/watch?v=hkVj4jMbYik&amp;t=30s" target="_blank" rel="noopener" data-ts="30">▶ 트레일러 0:30부터 보기</a>
       <ol class="steps">
         <li><em>처음</em><p>병을 안전하게 옮겨 판매 구멍에 넣는 게임이기 때문에, 병이 깨지면 손해였습니다. 병이 깨지지 않는 구조를 유지하려다 보니, 아이디어는 빠르게 고갈되어 팀 전체의 사기도 떨어졌습니다.</p></li>
         <li><em>전환점</em><p>"꼭 안전하게 파는 것만이 돈 버는 방법일 수는 없다. 지옥이지 않느냐"는 교수님 조언과 함께, 타격 콤보가 그대로 점수가 되는 게임 「각명관」을 소개받았습니다. 파괴로 바꾼 뒤 게임을 어떻게 풀어 나갈지가 보이면서 전환에 확신을 얻었고, "깨는 게 돈이 된다면"이라는 말에 팀원 전원이 반응해 각명관의 콤보 점수처럼 기계와 운송수단에 배율을 붙이기로 했습니다.</p></li>
@@ -673,10 +676,11 @@ html.pk3d-aim,html.pk3d-aim *{cursor:crosshair!important}
       </div>
       <p class="lesson">핵심 동사를 바꾸면 실패 조건까지 같이 사라집니다. 재미를 새로 만들 땐 긴장을 어디서 다시 만들지도 함께 설계해야 합니다.</p>
     </div>
-    <div class="story">
+    <div class="story" id="dv-pickles-2">
       <p class="n">장치 2</p>
       <h3>매일 새 장난감이 열리는 성장</h3>
       <p class="intent"><b>노린 것</b> — 오늘 번 돈으로 내일 더 크게 부술 수단이 생기는 기대감입니다.</p>
+      <a class="tsb" href="https://www.youtube.com/watch?v=hkVj4jMbYik&amp;t=105s" target="_blank" rel="noopener" data-ts="105">▶ 트레일러 1:45부터 보기</a>
       <ol class="steps">
         <li><em>설계</em><p>수입의 주역이 손 → 도구 → 기계 → 기계화 순서로 넘어가게 했습니다. 날마다 "어제와 다른 방법으로 깨는" 경험을 주려는 구조입니다.</p></li>
         <li><em>문제</em><p>기계가 왜 좋은지 알 수 없었기 때문에, 플레이어는 기계를 거의 쓰지 않았습니다. 같은 물건을 트리에서 열고 상점에서 또 사야 하는 2중 구매도 스트레스였습니다.</p></li>
@@ -744,6 +748,7 @@ html.pk3d-aim,html.pk3d-aim *{cursor:crosshair!important}
     <h1>Service End: Grocery</h1>
     <p class="d">인류가 사라진 거대 마트에서, 30cm짜리 식료품 생명체들이 썩어 버린 괴물 떼를 막아 내는 협동 호드 슈터.</p>
     <dl class="spec"><div><dt>역할</dt><dd>PD · 리드 기획</dd></div><div><dt>기간</dt><dd>2026.01 – 2026.07</dd></div><div><dt>팀</dt><dd>Team OddEngine 18인<br><span class="mix"><i>기획 3</i> · <i>프로그래밍 3</i> · <i>그래픽 12</i> <i>(이펙터 2 · 애니메이터 1 포함)</i></span></dd></div><div><dt>장르</dt><dd>1~4인 협동 호드 슈터 FPS</dd></div><div><dt>영상</dt><dd><a href="https://www.youtube.com/watch?v=XUyBWQULfX0" target="_blank" rel="noopener">YouTube에서 보기</a></dd></div></dl>
+    <div class="tldr"><p class="tk">30초 요약</p><dl><dt>핵심 장치</dt><dd><a href="#se" data-jump="dv-se-1">자원 하나가 체력이자 시간이자 돈이 되게</a> · <a href="#se" data-jump="dv-se-2">매 판 다른 역할과 다른 빌드</a></dd><dt>결과</dt><dd>18인 팀 운영 구조를 PM · 정기 회의 · 업무일지 자동화로 재편<span class="src">팀 운영</span></dd></dl></div>
   </header>
   <div class="shot yt" data-yt="XUyBWQULfX0"><a href="https://www.youtube.com/watch?v=XUyBWQULfX0" target="_blank" rel="noopener"><img src="img/se-hero.webp" alt="SERVICE END: GROCERY 로고 아래 창고에 선 스포일 세 마리" width="1280" height="574"><span class="play" aria-hidden="true"></span><span class="ytl">YouTube에서 재생</span></a></div>
   <p class="small">최종 플레이 영상 · Unreal Engine 5 · PC(스팀 · 에픽 목표) · 북미 카툰 아트</p>
@@ -781,7 +786,7 @@ html.pk3d-aim,html.pk3d-aim *{cursor:crosshair!important}
   </div></section>
 
   <section class="sec"><h2>매력을 만든 장치</h2><div>
-    <div class="story">
+    <div class="story" id="dv-se-1">
       <p class="n">장치 1</p>
       <h3>자원 하나가 체력이자 시간이자 돈이 되게</h3>
       <p class="intent"><b>노린 것</b> — 총을 쏘는 이유가 생기는 게임입니다. 매 순간 "지금 써도 되나"를 고민하게 만드는 긴장입니다.</p>
@@ -803,7 +808,7 @@ html.pk3d-aim,html.pk3d-aim *{cursor:crosshair!important}
       </div>
       <p class="lesson">재미가 없을 때 콘텐츠를 더하기 전에 루프부터 봅니다. 자원 하나에 여러 역할을 주면 모든 행동에 대가가 생깁니다.</p>
     </div>
-    <div class="story">
+    <div class="story" id="dv-se-2">
       <p class="n">장치 2</p>
       <h3>매 판 다른 역할과 다른 빌드</h3>
       <p class="intent"><b>노린 것</b> — 같은 맵을 다시 해도 매번 다른 협동이 생기는 리플레이성입니다. 역할은 미리 정해 두지 않고, 그 판의 상황에서 생기게 했습니다.</p>
@@ -899,6 +904,7 @@ html.pk3d-aim,html.pk3d-aim *{cursor:crosshair!important}
     <h1>Roulette of Fables</h1>
     <p class="d">마스코트에게 납치된 주인공이 목숨을 걸고 도박판에 앉습니다. 매 턴, 멈출지 더 노릴지 고릅니다.</p>
     <dl class="spec"><div><dt>역할</dt><dd>PD · 기획 · 최종 발표</dd></div><div><dt>기간</dt><dd>2025.07 – 2025.12</dd></div><div><dt>팀</dt><dd>Team OddEngine 12인<br><span class="mix"><i>기획 2</i> · <i>프로그래밍 2</i> · <i>그래픽 8</i> <i>(이펙터 1 · 애니메이터 1 포함)</i></span></dd></div><div><dt>장르</dt><dd>슬롯 도박 로그라이크</dd></div><div><dt>영상</dt><dd><a href="https://www.youtube.com/watch?v=ZbTNV2P7lZI" target="_blank" rel="noopener">YouTube에서 보기</a></dd></div></dl>
+    <div class="tldr"><p class="tk">30초 요약</p><dl><dt>핵심 장치</dt><dd><a href="#fables" data-jump="dv-fables-1">"조금만 더"를 매 리스핀마다 묻는 슬롯</a> · <a href="#fables" data-jump="dv-fables-2">딜러가 바뀌면 판의 리듬이 바뀝니다</a></dd><dt>결과</dt><dd>족보 기록으로 조커 판정 오류 발견(코인 130 → 1,560), 다음 버전에서 수정<span class="src">스핀 기록</span></dd></dl></div>
   </header>
   <div class="shot yt" data-yt="ZbTNV2P7lZI"><a href="https://www.youtube.com/watch?v=ZbTNV2P7lZI" target="_blank" rel="noopener"><img src="img/rof-cover.webp" alt="도박 테이블 건너편에 앉은 체셔고양이 딜러" width="1280" height="720"><span class="play" aria-hidden="true"></span><span class="ytl">YouTube에서 재생</span></a></div>
   <p class="small">공식 트레일러 · 테이블 건너편이 첫 딜러 캔들</p>
@@ -935,10 +941,11 @@ html.pk3d-aim,html.pk3d-aim *{cursor:crosshair!important}
   </div></section>
 
   <section class="sec"><h2>매력을 만든 장치</h2><div>
-    <div class="story">
+    <div class="story" id="dv-fables-1">
       <p class="n">장치 1</p>
       <h3>"조금만 더"를 매 리스핀마다 묻는 슬롯</h3>
       <p class="intent"><b>노린 것</b> — 운에 맡기는 게임인데도, 매 순간 내가 고르고 내가 욕심냈다고 느끼게 하는 것입니다.</p>
+      <a class="tsb" href="https://www.youtube.com/watch?v=ZbTNV2P7lZI&amp;t=64s" target="_blank" rel="noopener" data-ts="64">▶ 트레일러 1:04부터 보기</a>
       <ol class="steps">
         <li><em>출발</em><p>슬롯은 레버를 당기고 기다릴 뿐 고를 게 없기 때문에, 중독성은 충분해도 콘텐츠로는 부족하다고 봤습니다.</p></li>
         <li><em>첫 안</em><p>팀의 초기 안은 최대보상 칸에 닿으면 "받을까, 다음 레벨로 강화할까"를 고르는 레벨 1~3 룰렛이었지만, 그 순간이 레벨 2 기준 <span class="num">약 10%</span>뿐이라 대부분의 턴에는 고를 것이 없었습니다.</p></li>
@@ -956,10 +963,11 @@ html.pk3d-aim,html.pk3d-aim *{cursor:crosshair!important}
       </div>
       <p class="lesson">운 게임의 전략은 운이 정해지기 전과 후에 플레이어가 끼어들 순간을 만드는 것입니다.</p>
           </div>
-    <div class="story">
+    <div class="story" id="dv-fables-2">
       <p class="n">장치 2</p>
       <h3>딜러가 바뀌면 판의 리듬이 바뀝니다</h3>
       <p class="intent"><b>노린 것</b> — 딜러가 "이기고 싶은 상대"가 되게 하는 것입니다. 그래서 강하지만 공정하게 만들었습니다.</p>
+      <a class="tsb" href="https://www.youtube.com/watch?v=ZbTNV2P7lZI&amp;t=90s" target="_blank" rel="noopener" data-ts="90">▶ 트레일러 1:30부터 보기</a>
       <ol class="steps">
         <li><em>첫 딜러 캔들러</em><p>튜토리얼이 끝나면 양초 컨셉의 딜러 캔들러가 등장합니다. 체력 3, <span class="num">5턴마다 1 피해</span>, 특수 공격은 없습니다. 두 번째 딜러보다 체력이 낮고 공격 주기도 깁니다.</p></li>
         <li><em>등장 · 공격 · 퇴장 연출</em><p>캔들러가 등장하면 테이블 위 양초 3개가 왼쪽부터 차례로 켜지고, 머리 속 불꽃이 붙은 뒤 흰색 하트칩 3개가 나타납니다. 공격할 때는 팔을 벌렸다 들어 올리는 순간 하트칩이 튕겨 나가고, 그 자리에서 불꽃이 터집니다. 체력이 0이 되면 아래부터 녹아 사라집니다.</p></li>
@@ -1037,6 +1045,7 @@ html.pk3d-aim,html.pk3d-aim *{cursor:crosshair!important}
     <h1>삼삼결투</h1>
     <p class="d">각자 3×3 칸 위에서, 상대가 지금 있는 칸이 아니라 다음에 설 칸을 읽고 공격합니다.</p>
     <dl class="spec"><div><dt>역할</dt><dd>기획 · 밸런스 · 디렉션</dd></div><div><dt>기간</dt><dd>2026.10 – 개발 중</dd></div><div><dt>장르</dt><dd>1대1 동시 공개 카드 대전</dd></div><div><dt>플랫폼</dt><dd>웹 · PC와 모바일</dd></div><div class="wide"><dt>개발 방식</dt><dd>규칙 · 수치 · 밸런스 · 디렉션은 직접 설계, 구현은 AI(Claude), 사람끼리 플레이 테스트하며 수정</dd></div></dl>
+    <div class="tldr"><p class="tk">30초 요약</p><dl><dt>핵심 장치</dt><dd><a href="#duel" data-jump="dv-duel-1">상대의 마음을 읽게 만드는 한 턴</a> · <a href="#duel" data-jump="dv-duel-2">직업마다 다른 수 싸움</a></dd><dt>결과</dt><dd>어인 봇 승률 65% → 53%<span class="src">봇 대전</span></dd></dl></div>
   </header>
   <div class="shot yt" data-yt="kB-C8mi3E0U"><a href="https://www.youtube.com/watch?v=kB-C8mi3E0U" target="_blank" rel="noopener"><img src="img/duel-cover.webp" alt="삼삼결투 공식 트레일러" width="1440" height="810"><span class="play" aria-hidden="true"></span><span class="ytl">YouTube에서 재생</span></a></div>
   <p class="small">공식 트레일러 · 3분 · <a href="https://www.youtube.com/watch?v=kB-C8mi3E0U" target="_blank" rel="noopener">YouTube</a></p>
@@ -1073,10 +1082,11 @@ html.pk3d-aim,html.pk3d-aim *{cursor:crosshair!important}
   </div></section>
 
   <section class="sec"><h2>매력을 만든 장치</h2><div>
-    <div class="story"><div class="gut" aria-hidden="true" data-duo><button type="button" class="dot" data-c="samurai" data-n="사무라이" aria-label="사무라이" style="left:20px;top:150px;--k:3.2;--d:0s"><i style="background-image:url(img/duel/samurai.png)"></i></button><button type="button" class="dot fl" data-c="mage" data-n="마법사" aria-label="마법사" style="left:165px;top:250px;--k:3.2;--d:0.15s"><i style="background-image:url(img/duel/mage.png)"></i></button></div>
+    <div class="story" id="dv-duel-1"><div class="gut" aria-hidden="true" data-duo><button type="button" class="dot" data-c="samurai" data-n="사무라이" aria-label="사무라이" style="left:20px;top:150px;--k:3.2;--d:0s"><i style="background-image:url(img/duel/samurai.png)"></i></button><button type="button" class="dot fl" data-c="mage" data-n="마법사" aria-label="마법사" style="left:165px;top:250px;--k:3.2;--d:0.15s"><i style="background-image:url(img/duel/mage.png)"></i></button></div>
       <p class="n">장치 1</p>
       <h3>상대의 마음을 읽게 만드는 한 턴</h3>
       <p class="intent"><b>노린 것</b> — 친구와 마주 앉아 "너 거기 갈 거지?"를 주고받는 긴장입니다. 운보다 읽기로 이기는 게임입니다.</p>
+      <a class="tsb" href="https://www.youtube.com/watch?v=kB-C8mi3E0U&amp;t=28s" target="_blank" rel="noopener" data-ts="28">▶ 트레일러 0:28부터 보기</a>
       <ol class="steps">
         <li><em>구조</em><p>공격이 상대 진영의 특정 칸에 떨어지게 했습니다. 맞히려면 상대가 이번 턴에 어디로 움직일지 읽어야 합니다. 상대도 같은 순간에 나를 읽습니다.</p></li>
         <li><em>문제</em><p>계획을 낸 뒤 결과가 그냥 지나가고 맞아도 맞은 느낌이 약해서, 규칙 안에 심어놓은 긴장이 정작 화면에서는 전혀 느껴지지 않았습니다.</p></li>
@@ -1094,10 +1104,11 @@ html.pk3d-aim,html.pk3d-aim *{cursor:crosshair!important}
       </div>
       <p class="lesson">게임의 핵심 재미가 규칙 안에만 있으면 플레이어는 느끼지 못합니다. 가장 중요한 순간은 화면이 한 번 더 말해 줘야 합니다.</p>
     </div>
-    <div class="story"><div class="gut" aria-hidden="true"><button type="button" class="dot" data-c="merfolk" data-n="삼지창 어인 · 누르면 잠수" aria-label="삼지창 어인 · 누르면 잠수" style="left:70px;top:120px;--k:3.6;--d:0s"><i style="background-image:url(img/duel/merfolk.png)"></i></button><button type="button" class="dot" data-c="chicken" data-n="닭" aria-label="닭" style="left:8px;top:330px;--k:2.6;--d:0.12s"><i style="background-image:url(img/duel/chicken.png)"></i></button><button type="button" class="dot fl" data-c="onmyoji" data-n="음양사" aria-label="음양사" style="left:178px;top:300px;--k:2.8;--d:0.22s"><i style="background-image:url(img/duel/onmyoji.png)"></i></button><button type="button" class="dot" data-c="scarecrow" data-n="허수아비" aria-label="허수아비" style="left:40px;top:500px;--k:2.9;--d:0.08s"><i style="background-image:url(img/duel/scarecrow.png)"></i></button><button type="button" class="dot fl" data-c="gambler" data-n="도박사" aria-label="도박사" style="left:190px;top:560px;--k:2.6;--d:0.18s"><i style="background-image:url(img/duel/gambler.png)"></i></button></div>
+    <div class="story" id="dv-duel-2"><div class="gut" aria-hidden="true"><button type="button" class="dot" data-c="merfolk" data-n="삼지창 어인 · 누르면 잠수" aria-label="삼지창 어인 · 누르면 잠수" style="left:70px;top:120px;--k:3.6;--d:0s"><i style="background-image:url(img/duel/merfolk.png)"></i></button><button type="button" class="dot" data-c="chicken" data-n="닭" aria-label="닭" style="left:8px;top:330px;--k:2.6;--d:0.12s"><i style="background-image:url(img/duel/chicken.png)"></i></button><button type="button" class="dot fl" data-c="onmyoji" data-n="음양사" aria-label="음양사" style="left:178px;top:300px;--k:2.8;--d:0.22s"><i style="background-image:url(img/duel/onmyoji.png)"></i></button><button type="button" class="dot" data-c="scarecrow" data-n="허수아비" aria-label="허수아비" style="left:40px;top:500px;--k:2.9;--d:0.08s"><i style="background-image:url(img/duel/scarecrow.png)"></i></button><button type="button" class="dot fl" data-c="gambler" data-n="도박사" aria-label="도박사" style="left:190px;top:560px;--k:2.6;--d:0.18s"><i style="background-image:url(img/duel/gambler.png)"></i></button></div>
       <p class="n">장치 2</p>
       <h3>직업마다 다른 수 싸움</h3>
       <p class="intent"><b>노린 것</b> — 상대 직업을 보는 순간 "이번 판은 다르게 읽어야 한다"는 감각입니다. 30종이 숫자만 다른 캐릭터에 그치지 않고, 각자 다른 규칙이 되게 하는 것입니다.</p>
+      <a class="tsb" href="https://www.youtube.com/watch?v=kB-C8mi3E0U&amp;t=150s" target="_blank" rel="noopener" data-ts="150">▶ 트레일러 2:30부터 보기</a>
       <ol class="steps">
         <li><em>기준</em><p>새 직업은 기존 직업과 기믹이 겹치지 않아야 합니다. 컨셉을 여러 개 받아 보고, 그중 골라 카드와 수치를 설계했습니다.</p></li>
         <li><em>예: 삼지창 어인</em><p>잠수한 턴은 무적이고 상대 화면에서 사라집니다. 다음 턴 원하는 칸에서 솟구칩니다. 상대는 보이지 않는 적을 읽어야 합니다.</p></li>
@@ -1158,6 +1169,7 @@ html.pk3d-aim,html.pk3d-aim *{cursor:crosshair!important}
     <h1>우당탕 건설단</h1>
     <p class="d">고층빌딩 공사장에서 3~4명이 밀치고 고자질하며 미니게임을 이어 하는 파티 게임.</p>
     <dl class="spec"><div><dt>역할</dt><dd>기획 · 밸런스 · 디렉션</dd></div><div><dt>기간</dt><dd>2026.11 – 개발 중</dd></div><div><dt>장르</dt><dd>3~4인 미니게임 파티 게임</dd></div><div><dt>플랫폼</dt><dd>웹 실시간 멀티 · chosbsgames.dev</dd></div><div class="wide"><dt>개발 방식</dt><dd>규칙 · 수치 · 밸런스 · 디렉션은 직접 설계, 구현은 AI(Claude), 사람끼리 플레이 테스트하며 수정</dd></div></dl>
+    <div class="tldr"><p class="tk">30초 요약</p><dl><dt>핵심 장치</dt><dd><a href="#site" data-jump="dv-site-1">잡혀도 끝나지 않는 술래잡기</a> · <a href="#site" data-jump="dv-site-2">콤보를 깎지 않고, 갇혀 있는 시간을 깎았습니다</a></dd><dt>결과</dt><dd>"콤보가 끝나지 않는다" → 경직 자동 상한과 4초 대쉬 탈출<span class="src">사람끼리 플레이테스트</span></dd></dl></div>
   </header>
   <div class="shot yt" data-yt="_Nw7JU4ZW8I"><a href="https://www.youtube.com/watch?v=_Nw7JU4ZW8I" target="_blank" rel="noopener"><img src="img/site-hero.webp" alt="고층빌딩 옥상에서 동물 캐릭터들이 뛰어다니는 장면" width="1280" height="720"><span class="play" aria-hidden="true"></span><span class="ytl">YouTube에서 재생</span></a></div>
   <p class="small">공식 트레일러 · 미니게임 52종, 4인 공사장 파티 게임</p>
@@ -1186,10 +1198,11 @@ html.pk3d-aim,html.pk3d-aim *{cursor:crosshair!important}
   </div></section>
 
   <section class="sec"><h2>매력을 만든 장치</h2><div>
-    <div class="story">
+    <div class="story" id="dv-site-1">
       <p class="n">장치 1</p>
       <h3>잡혀도 끝나지 않는 술래잡기</h3>
       <p class="intent"><b>노린 것</b> — 탈락 없이 끝까지 모두가 떠들고, 1등도 꼴찌도 마지막까지 뒤집힐 수 있는 판입니다.</p>
+      <a class="tsb" href="https://www.youtube.com/watch?v=_Nw7JU4ZW8I&amp;t=20s" target="_blank" rel="noopener" data-ts="20">▶ 트레일러 0:20부터 보기</a>
       <ol class="steps">
         <li><em>처음</em><p>처음에는 잡히면 술래가 바뀌는 단순한 규칙이었습니다. 승리 조건은 "술래가 아닐 때만 채울 수 있는 것"으로, 탈락은 없게 했습니다.</p></li>
         <li><em>문제</em><p>무엇을 모으게 할지, 잡힌 직후를 어떻게 처리할지가 계속 걸렸습니다. 보석 수집과 즉시 술래 교체를 대신할 안이 여러 개 나왔지만, 모두 문제를 단편적으로만 해결하느라 오히려 핵심 메카닉을 망가뜨리거나 밸런스를 잡기 힘들게 만들어 기각했습니다. 맵도 벽 사이가 좁아 쫓고 도망치는 맛이 없었습니다.</p></li>
@@ -1205,7 +1218,7 @@ html.pk3d-aim,html.pk3d-aim *{cursor:crosshair!important}
       </div>
       <p class="lesson">파티 게임의 매력은 잘하는 사람이 이기는 것보다, 못해도 판을 흔들 방법이 있는 데서 나옵니다.</p>
     </div>
-    <div class="story">
+    <div class="story" id="dv-site-2">
       <p class="n">장치 2</p>
       <h3>콤보를 깎지 않고, 갇혀 있는 시간을 깎았습니다</h3>
       <p class="intent"><b>노린 것</b> — 공사장 대난투에서 연장(무기)마다 다른 콤보 손맛입니다. 무기를 바꾸면 손에 익은 리듬부터 달라지는 경험입니다.</p>
@@ -1264,6 +1277,7 @@ html.pk3d-aim,html.pk3d-aim *{cursor:crosshair!important}
     <h1>ARCHIVE</h1>
     <p class="d">층마다 다른 세계의 역사가 섞인 지하 기록 보관소. 몬스터에게서 얻은 '각인'을 갈아 끼우며 더 좋은 빌드를 찾아 내려갑니다.</p>
     <dl class="spec"><div><dt>역할</dt><dd>기획 · 밸런스 · 디렉션</dd></div><div><dt>기간</dt><dd>2026.11 – 개발 중</dd></div><div><dt>장르</dt><dd>텍스트 + 아스키 하드코어 RPG</dd></div><div><dt>트레일러</dt><dd><a href="https://youtu.be/CjiljMR7oZc" target="_blank" rel="noopener">YouTube에서 보기</a></dd></div><div class="wide"><dt>개발 방식</dt><dd>규칙 · 수치 · 밸런스 · 디렉션은 직접 설계, 구현은 AI(Claude), 사람끼리 플레이 테스트하며 수정</dd></div></dl>
+    <div class="tldr"><p class="tk">30초 요약</p><dl><dt>핵심 장치</dt><dd><a href="#archive" data-jump="dv-archive-1">직업의 벽을 넘는 각인 조합</a> · <a href="#archive" data-jump="dv-archive-2">잃을 수 있어야 준비합니다</a></dd><dt>결과</dt><dd>광전사 승률 100%의 원인 분리: 힘 각인만으로 81%<span class="src">시뮬레이션 · 세팅 3종</span></dd></dl></div>
   </header>
   <div class="shot yt" data-yt="CjiljMR7oZc"><a href="https://www.youtube.com/watch?v=CjiljMR7oZc" target="_blank" rel="noopener"><img src="img/arc-cover.webp" alt="ARCHIVE 트레일러" width="1440" height="615"><span class="play" aria-hidden="true"></span><span class="ytl">YouTube에서 재생</span></a></div>
   <p class="small">트레일러 · 3분 · <a href="https://youtu.be/CjiljMR7oZc" target="_blank" rel="noopener" style="color:var(--acc)">YouTube에서 보기</a></p>
@@ -1301,7 +1315,7 @@ html.pk3d-aim,html.pk3d-aim *{cursor:crosshair!important}
   </div></section>
 
   <section class="sec"><h2>매력을 만든 장치</h2><div>
-    <div class="story"><div class="gut" aria-hidden="true"><figure class="asc" data-spr="gargoyle_s" data-d="0" style="left:20px;top:130px"><canvas></canvas><figcaption>가고일 · 1층 수호자</figcaption></figure><figure class="asc" data-spr="redcap_s" data-d="0.25" style="left:150px;top:420px"><canvas></canvas><figcaption>레드캡 · 1층</figcaption></figure></div>
+    <div class="story" id="dv-archive-1"><div class="gut" aria-hidden="true"><figure class="asc" data-spr="gargoyle_s" data-d="0" style="left:20px;top:130px"><canvas></canvas><figcaption>가고일 · 1층 수호자</figcaption></figure><figure class="asc" data-spr="redcap_s" data-d="0.25" style="left:150px;top:420px"><canvas></canvas><figcaption>레드캡 · 1층</figcaption></figure></div>
       <p class="n">장치 1</p>
       <h3>직업의 벽을 넘는 각인 조합</h3>
       <p class="intent"><b>노린 것</b> — 공략을 따라 하기보다, "이 각인을 저 직업에 끼우면 어떨까?"를 상상하게 만드는 것입니다.</p>
@@ -1325,7 +1339,7 @@ html.pk3d-aim,html.pk3d-aim *{cursor:crosshair!important}
       </div>
       <p class="lesson">빌드 선택지를 늘릴 때는 선택지마다 대가도 함께 달아야 합니다. 공짜인 선택지가 하나라도 있으면 모두 그쪽으로 몰립니다.</p>
     </div>
-    <div class="story"><div class="gut" aria-hidden="true"><figure class="asc" data-spr="underking_s" data-d="0" style="left:70px;top:120px"><canvas></canvas><figcaption>명계의 왕 · 6층</figcaption></figure><figure class="asc" data-spr="fallenstar_s" data-d="0.2" style="left:0px;top:470px"><canvas></canvas><figcaption>떨어진 별 · 8층 수호자</figcaption></figure></div>
+    <div class="story" id="dv-archive-2"><div class="gut" aria-hidden="true"><figure class="asc" data-spr="underking_s" data-d="0" style="left:70px;top:120px"><canvas></canvas><figcaption>명계의 왕 · 6층</figcaption></figure><figure class="asc" data-spr="fallenstar_s" data-d="0.2" style="left:0px;top:470px"><canvas></canvas><figcaption>떨어진 별 · 8층 수호자</figcaption></figure></div>
       <p class="n">장치 2</p>
       <h3>잃을 수 있어야 준비합니다</h3>
       <p class="intent"><b>노린 것</b> — 던전에 들어가기 전에 한 번 더 장비를 점검하게 만드는 긴장입니다. 준비한 만큼 깰 수 있고, 준비해도 어려운 구간이 있는 하드코어입니다.</p>
@@ -1566,7 +1580,7 @@ var hv=location.hash.slice(1);if(hv&&document.getElementById('v-'+hv)&&!document
   requestAnimationFrame(run);
 }
 </script>
-<div class="guide" id="guide" aria-live="polite"><div class="bub" id="bub" role="status"></div><button type="button" id="gbtn" aria-label="안내 말풍선 끄기 · 켜기" title="눌러서 말풍선 끄기 · 켜기"><img src="img/mascot.webp" alt="" width="240" height="206"></button></div>
+<div class="guide" id="guide" aria-live="polite"><div class="bub" id="bub" role="status"></div><button type="button" id="gbtn" aria-label="안내 보기 · 말풍선 끄기 켜기" title="빨간 점이 있으면 눌러서 안내 보기, 없으면 말풍선 끄기 · 켜기"><img src="img/mascot.webp" alt="" width="240" height="206"></button></div>
 <script>
 {
   const TIPS = {
@@ -1582,18 +1596,27 @@ var hv=location.hash.slice(1);if(hv&&document.getElementById('v-'+hv)&&!document
   let quiet = false; try { quiet = localStorage.getItem('guideQuiet') === '1'; } catch (e) {}
   g.classList.toggle('quiet', quiet);
   let obs = null, timer = 0, queue = [], busy = false;
-  const say = (t, ms) => {
+  let pend = '';
+  const room = () => {
+    const w = [...document.querySelectorAll('.w')].find(e => e.offsetParent && e.getBoundingClientRect().height > 40);
+    if (!w) return true;
+    return innerWidth - w.getBoundingClientRect().right >= 300;
+  };
+  const say = (t, ms, force) => {
+    if (!force && !room()) { pend = t; g.classList.add('has'); return; }
+    pend = ''; g.classList.remove('has');
     if (busy) { queue = [[t, ms]]; return; }
     busy = true; bub.textContent = t; bub.classList.add('on');
     g.classList.remove('hop'); void g.offsetWidth; g.classList.add('hop');
     clearTimeout(timer);
     timer = setTimeout(() => { bub.classList.remove('on'); setTimeout(() => { busy = false; const n = queue.shift(); if (n) say(n[0], n[1]); }, 300); }, ms || 4300);
   };
-  const hush = () => { clearTimeout(timer); queue = []; busy = false; bub.classList.remove('on'); };
+  const hush = () => { clearTimeout(timer); queue = []; busy = false; bub.classList.remove('on'); pend = ''; g.classList.remove('has'); };
   btn.addEventListener('click', () => {
+    if (pend && !quiet) { const t = pend; hush(); say(t, 5200, true); return; }
     quiet = !quiet; g.classList.toggle('quiet', quiet);
     try { localStorage.setItem('guideQuiet', quiet ? '1' : '0'); } catch (e) {}
-    hush(); say(quiet ? '말풍선을 껐습니다. 다시 누르면 켜집니다.' : '다시 안내하겠습니다.', 2400);
+    hush(); say(quiet ? '말풍선을 껐습니다. 다시 누르면 켜집니다.' : '다시 안내하겠습니다.', 2400, true);
   });
   const arm = () => {
     if (obs) obs.disconnect(); hush();
@@ -2200,6 +2223,6 @@ document.querySelectorAll('#v-duel .gut .dot').forEach(d=>io.observe(d));
 let n=0;setInterval(()=>{if(document.hidden)return;const g=document.querySelector('#v-duel .gut[data-duo]');if(!g||!g.offsetParent)return; // 둘이 번갈아 치고받음
   const a=[...g.children];if(!a.every(x=>x.classList.contains('in')))return;n++;atk(a[n%2],a[(n+1)%2])},2600);}
 </script>
-<script src="motion.js?v=1"></script>
+<script src="motion.js?v=2"></script>
 </body>
 </html>
